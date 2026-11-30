@@ -1,7 +1,7 @@
 ---
 title: Analysis of "Do Not Go Gentle into That Good Night"
 date: 2026-11-20
-tags: Poetry
+tags: Literature
 summary: A section-by-section reading of Dylan Thomas's villanelle, from its context to its themes and techniques.
 ---
 ![The full text of the poem "Do Not Go Gentle into That Good Night" by Dylan Thomas](images/1.png "(source: Poetry Foundation)")
