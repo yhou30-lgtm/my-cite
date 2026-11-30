@@ -62,26 +62,53 @@
     });
   }
 
+  // Search, category chips and (on the aphorisms page) an author menu. All three combine.
   var q = document.getElementById("q"), grid = document.getElementById("grid");
   if (q && grid) {
     var tag = "", cards = [].slice.call(grid.querySelectorAll(".card")), none = document.getElementById("none");
+    var author = document.getElementById("author"), count = document.getElementById("count");
     var apply = function () {
-      var s = q.value.trim().toLowerCase(), shown = 0;
+      var s = q.value.trim().toLowerCase(), who = author ? author.value : "", shown = 0;
       cards.forEach(function (c) {
         var okTag = !tag || c.dataset.tags.split("|").indexOf(tag) > -1;
         var okQ = !s || c.dataset.text.indexOf(s) > -1;
-        c.hidden = !(okTag && okQ);
+        var okWho = !who || c.dataset.who === who;
+        c.hidden = !(okTag && okQ && okWho);
         if (!c.hidden) shown++;
       });
       if (none) none.hidden = shown > 0 || !cards.length;
+      if (count) count.textContent = shown === cards.length ? cards.length + " quotes" : shown + " of " + cards.length;
     };
     q.addEventListener("input", apply);
-    [].forEach.call(document.querySelectorAll(".chip"), function (b) {
+    if (author) author.addEventListener("change", apply);
+    [].forEach.call(document.querySelectorAll(".chip[data-tag]"), function (b) {
       b.addEventListener("click", function () {
         tag = b.dataset.tag;
-        [].forEach.call(document.querySelectorAll(".chip"), function (x) { x.classList.toggle("on", x === b); });
+        [].forEach.call(document.querySelectorAll(".chip[data-tag]"), function (x) { x.classList.toggle("on", x === b); });
         apply();
       });
     });
+    apply();
+
+    // Random aphorism: picks from whatever the filters currently show.
+    var rand = document.getElementById("rand"), pick = document.getElementById("pick");
+    if (rand && pick) {
+      var body = document.getElementById("pick-body"), last = null;
+      var show = function () {
+        var pool = cards.filter(function (c) { return !c.hidden; });
+        if (!pool.length) return;
+        var c = pool[Math.floor(Math.random() * pool.length)];
+        if (pool.length > 1) while (c === last) c = pool[Math.floor(Math.random() * pool.length)];
+        last = c;
+        var copy = c.cloneNode(true);
+        copy.hidden = false;
+        body.replaceChildren(copy);
+        pick.hidden = false;
+        pick.scrollIntoView({ block: "nearest" });
+      };
+      rand.addEventListener("click", show);
+      document.getElementById("again").addEventListener("click", show);
+      document.getElementById("pick-close").addEventListener("click", function () { pick.hidden = true; rand.focus(); });
+    }
   }
 })();

@@ -11,6 +11,7 @@ ROOT = Path(__file__).parent
 SITE_NAME = "Jack"                 # change to your full name
 HEADLINE = "A collection of thoughts, ideas, and discoveries."
 SUBLINE = "Mathematics, poetry and philosophy."
+PURPOSE = "Essays on mathematics, poetry and philosophy, and a collection of aphorisms with their sources."
 GOATCOUNTER = "yhou30"                   # your GoatCounter site code, e.g. "jack" for jack.goatcounter.com. Empty = no counting.
 
 
@@ -20,6 +21,17 @@ def slugify(t):
 
 
 def inline(t):
+    """Inline text. `code` spans are kept literal; everything else goes through _inline."""
+    out = []
+    for part in re.split(r"(`[^`]+`)", t):
+        if len(part) > 2 and part.startswith("`") and part.endswith("`"):
+            out.append("<code>" + html.escape(part[1:-1], quote=False) + "</code>")
+        else:
+            out.append(_inline(part))
+    return "".join(out)
+
+
+def _inline(t):
     t = html.escape(t, quote=False)
     t = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', t)
     t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
@@ -49,9 +61,21 @@ def md(text, poem=False):
         key = " key" if "key" in (opts or "").split() else ""
         out.append(f'<div class="math{key}">{html.escape(tex.strip(), quote=False)}</div>')
 
-    mathbuf = None
+    mathbuf = codebuf = None
     for line in text.splitlines():
         s = line.strip()
+        # Code block: a line starting with three backticks, the code, then three backticks.
+        if codebuf is not None:
+            if s.startswith("```"):
+                out.append("<pre><code>" + html.escape("\n".join(codebuf), quote=False) + "</code></pre>")
+                codebuf = None
+            else:
+                codebuf.append(line)
+            continue
+        if s.startswith("```"):
+            flush()
+            codebuf = []
+            continue
         # Display equations (KaTeX):  $$ tex $$  on one line, or $$ on its own line, tex lines, then $$.
         # Add {key} after the closing $$ to highlight a main result.
         if mathbuf is not None:
@@ -161,7 +185,7 @@ def layout(title, body, depth=0, active="", progress=False, math=False):
 <title>{html.escape(title)}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 {katex_css}<link rel="stylesheet" href="{up}style.css">
 <script>try{{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 </head><body>
@@ -210,7 +234,7 @@ def main(private_preview=False):
         shutil.copytree(ROOT / "images", docs / "images",
                         ignore=lambda d, names: [n for n in names if n in hide])
 
-    posts, skipped = [], []
+    posts, pages, skipped = [], [], []
     for p in sources:
         meta, body = parse(p)
         is_private = visibility(meta, p) == "private"
@@ -247,13 +271,30 @@ def main(private_preview=False):
 <div class="meta">{nice_date(date)} · {mins} min read{'<span class="views" data-views="PAGE" hidden> · <b></b> views</span>' if GOATCOUNTER else ""}</div>
 {toc_inline}
 <div class="body">{content}</div>
+<!--RELATED-->
 <p class="back"><a href="../index.html">&larr; All articles</a><a class="totop" href="#">&uarr; Back to top</a></p>
 </article>{toc}</div>"""
-        (docs / "posts" / f"{p.stem}.html").write_text(
-            layout(f"{title} | {SITE_NAME}", art, 1, progress=True, math='class="math' in content), encoding="utf-8")
+        pages.append(dict(slug=p.stem, title=title, art=art, math='class="math' in content))
         posts.append(dict(date=date, title=title, slug=p.stem, tags=tags, mins=mins,
                           summary=meta.get("summary", ""), private=is_private))
     posts.sort(key=lambda x: x["date"], reverse=True)
+
+    # "Keep reading": up to two other articles, those sharing the most tags first, then the newest.
+    for pg in pages:
+        me = next(x for x in posts if x["slug"] == pg["slug"])
+        others = sorted((x for x in posts if x["slug"] != me["slug"]),
+                        key=lambda x: (len(set(x["tags"]) & set(me["tags"])), x["date"]), reverse=True)[:2]
+        rel = ""
+        if others:
+            items = "".join(
+                f'<a class="rel-item" href="{x["slug"]}.html"><span class="mono">'
+                f'{html.escape(" · ".join((["Private"] if x["private"] else []) + x["tags"]))}</span>'
+                f'<b>{html.escape(x["title"])}</b><span class="mono">{x["mins"]} min read · {nice_date(x["date"])}</span></a>'
+                for x in others)
+            rel = f'<section class="rel"><h2 class="mono">Keep reading</h2>{items}</section>'
+        (docs / "posts" / f"{pg['slug']}.html").write_text(
+            layout(f"{pg['title']} | {SITE_NAME}", pg["art"].replace("<!--RELATED-->", rel), 1,
+                   progress=True, math=pg["math"]), encoding="utf-8")
 
     alltags = sorted({t for x in posts for t in x["tags"]})
     chips = '<button class="chip on" data-tag="">All</button>' + "".join(
@@ -264,20 +305,30 @@ def main(private_preview=False):
         summ = f'<p class="sum">{html.escape(x["summary"])}</p>' if x["summary"] else ""
         cards += (
             f'<a class="card" href="posts/{x["slug"]}.html" data-tags="{html.escape("|".join(x["tags"]))}" data-text="{text}">'
-            f'<div class="tag">{html.escape(" · ".join((["Private"] if x["private"] else []) + x["tags"]))}</div><h3>{html.escape(x["title"])}</h3>{summ}'
-            f'<div class="meta">{x["mins"]} min read · {nice_date(x["date"])}</div></a>')
+            f'<div class="cmeta mono"><span class="ccat">{html.escape(" · ".join((["Private"] if x["private"] else []) + x["tags"]))}</span>'
+            f'<span>{nice_date(x["date"])}</span></div>'
+            f'<h3>{html.escape(x["title"])}</h3>{summ}'
+            f'<div class="cfoot mono">{x["mins"]} min read</div></a>')
     if not cards:
         cards = '<p class="none">No articles yet.</p>'
     home = f"""<main class="home">
-<h1 class="hero">{HEADLINE}</h1><p class="sub">{html.escape(SUBLINE)}</p>
-<input id="q" type="search" placeholder="Search articles" aria-label="Search articles">
+<section class="mast"><div class="lab mono">Journal</div>
+<div><h1 class="hero">{HEADLINE}</h1><p class="sub">{html.escape(SUBLINE)}</p></div></section>
+<section class="sect"><h2 class="lab mono">About this journal</h2>
+<div class="prose"><p>{html.escape(PURPOSE)}</p><p><a class="more" href="about.html">About the author &rarr;</a></p></div></section>
+<section class="sect" id="articles"><h2 class="lab mono">Articles <span class="count">{len(posts)}</span></h2>
+<div><div class="tools"><input id="q" type="search" placeholder="Search articles" aria-label="Search articles"></div>
 <div class="chips">{chips}</div>
 <div class="grid" id="grid">{cards}</div>
-<p class="none" id="none" hidden>Nothing matches that.</p></main>"""
+<p class="none" id="none" hidden>Nothing matches that. Clear the search or choose All.</p></div></section></main>"""
     (docs / "index.html").write_text(layout(SITE_NAME, home, 0, "home"), encoding="utf-8")
 
+    def curly(t):
+        t = re.sub(r"(?<=\w)'(?=\w)|(?<=s)'(?=\s)", "’", t)
+        return re.sub(r'"([^"]*)"', "“\\1”", t)
+
     qfile = ROOT / "aphorisms.txt"
-    qcards, qcats = "", []
+    qcards, qcats, qwho = "", [], {}
     if qfile.exists():
         for line in qfile.read_text(encoding="utf-8").splitlines():
             if not line.strip() or line.lstrip().startswith("#"):
@@ -287,30 +338,48 @@ def main(private_preview=False):
                 continue
             cat, text, who = parts[0], parts[1], parts[2]
             src = parts[3] if len(parts) > 3 else ""
+            key = re.sub(r"\s*\(.*\)\s*$", "", who)        # "Plato (Socrates)" filters under "Plato"
+            qwho[key] = qwho.get(key, 0) + 1
             if cat not in qcats:
                 qcats.append(cat)
             low = html.escape((text + " " + who + " " + src + " " + cat).lower())
-            srcline = f'<div class="src">{html.escape(src)}</div>' if src else ""
-            qcards += (f'<figure class="card quote" data-tags="{html.escape(cat)}" data-text="{low}">'
-                       f'<div class="tag">{html.escape(cat)}</div>'
-                       f'<blockquote><p>{html.escape(text)}</p></blockquote>'
+            shown = "<br>".join(html.escape(curly(seg), quote=False) for seg in text.split(" / "))
+            if not shown.lstrip().startswith("“"):
+                shown = "“" + shown + "”"
+            srcline = f'<span class="src mono">{html.escape(src)}</span>' if src else ""
+            qcards += (f'<figure class="card quote" data-tags="{html.escape(cat)}" data-who="{html.escape(key)}" data-text="{low}">'
+                       f'<div class="tag mono">{html.escape(cat)}</div>'
+                       f'<blockquote><p>{shown}</p></blockquote>'
                        f'<figcaption><span class="who">{html.escape(who)}</span>{srcline}</figcaption></figure>')
     qchips = '<button class="chip on" data-tag="">All</button>' + "".join(
         f'<button class="chip" data-tag="{html.escape(c)}">{html.escape(c)}</button>' for c in qcats)
+    qopts = '<option value="">All authors</option>' + "".join(
+        f'<option value="{html.escape(k)}">{html.escape(k)} ({n})</option>' for k, n in sorted(qwho.items()))
     if not qcards:
         qcards = '<p class="none">No aphorisms yet.</p>'
     aph = f"""<main class="home">
-<h1 class="hero">Aphorisms</h1><p class="sub">Lines worth keeping, from philosophers, investors and poets.</p>
-<input id="q" type="search" placeholder="Search aphorisms" aria-label="Search aphorisms">
+<section class="mast"><div class="lab mono">Collection</div>
+<div><h1 class="hero">Aphorisms</h1><p class="sub">Lines worth keeping, from philosophers, investors and poets.</p></div></section>
+<section class="sect"><h2 class="lab mono">Browse <span class="count" id="count"></span></h2>
+<div><div class="tools"><input id="q" type="search" placeholder="Search aphorisms" aria-label="Search aphorisms">
+<select id="author" aria-label="Filter by author">{qopts}</select>
+<button class="chip" id="rand" type="button">Random one</button></div>
 <div class="chips">{qchips}</div>
-<div class="grid" id="grid">{qcards}</div>
-<p class="none" id="none" hidden>Nothing matches that.</p></main>"""
+<aside class="pick" id="pick" hidden aria-live="polite"><div id="pick-body"></div>
+<div class="pick-actions"><button class="chip" id="again" type="button">Another</button><button class="chip" id="pick-close" type="button">Close</button></div></aside>
+<div class="grid qgrid" id="grid">{qcards}</div>
+<p class="none" id="none" hidden>Nothing matches that. Clear the search, or choose All and All authors.</p></div></section></main>"""
     (docs / "aphorisms.html").write_text(layout(f"Aphorisms | {SITE_NAME}", aph, 0, "aphorisms"), encoding="utf-8")
 
+    # About page: the text before the first "## " is the opening; each "## Heading" becomes a labelled section.
     am, ab = parse(ROOT / "about.md")
-    acontent, _ = md(ab)
-    about = (f'<main class="home"><article class="post"><h1>{html.escape(am.get("title", "About"))}</h1>'
-             f'<div class="body">{acontent}</div></article></main>')
+    chunks = re.split(r"^##[ \t]+(.+)$", ab.strip(), flags=re.M)
+    lede, _ = md(chunks[0])
+    secs = "".join(
+        f'<section class="sect"><h2 class="lab mono">{html.escape(chunks[i].strip())}</h2>'
+        f'<div class="prose">{md(chunks[i + 1])[0]}</div></section>' for i in range(1, len(chunks) - 1, 2))
+    about = (f'<main class="home"><section class="mast"><h1 class="lab mono">{html.escape(am.get("title", "About"))}</h1>'
+             f'<div class="lede">{lede}</div></section>{secs}</main>')
     (docs / "about.html").write_text(layout(f"About | {SITE_NAME}", about, 0, "about"), encoding="utf-8")
     print(f"Built {len(posts)} article(s) into {docs}")
     if skipped:
