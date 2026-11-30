@@ -12,6 +12,13 @@
     label();
   });
 
+  // Typeset display equations (KaTeX). The TeX stays as plain text if KaTeX does not load.
+  if (window.katex) {
+    [].forEach.call(document.querySelectorAll(".math"), function (el) {
+      try { katex.render(el.textContent, el, { displayMode: true, throwOnError: false }); } catch (e) {}
+    });
+  }
+
   var bar = document.getElementById("progress");
   if (bar) {
     var upd = function () {

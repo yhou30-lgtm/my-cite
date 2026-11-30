@@ -45,8 +45,32 @@ def md(text, poem=False):
             out.append("<blockquote><p>" + inline(" ".join(quote)) + "</p></blockquote>")
         para, items, oitems, quote = [], [], [], []
 
+    def emit_math(tex, opts):
+        key = " key" if "key" in (opts or "").split() else ""
+        out.append(f'<div class="math{key}">{html.escape(tex.strip(), quote=False)}</div>')
+
+    mathbuf = None
     for line in text.splitlines():
         s = line.strip()
+        # Display equations (KaTeX):  $$ tex $$  on one line, or $$ on its own line, tex lines, then $$.
+        # Add {key} after the closing $$ to highlight a main result.
+        if mathbuf is not None:
+            mc = re.match(r"\$\$(?:\{([^}]*)\})?$", s)
+            if mc:
+                emit_math("\n".join(mathbuf), mc.group(1))
+                mathbuf = None
+            else:
+                mathbuf.append(line)
+            continue
+        mm = re.match(r"\$\$(.+)\$\$(?:\{([^}]*)\})?$", s)
+        if mm:
+            flush()
+            emit_math(mm.group(1), mm.group(2))
+            continue
+        if s == "$$":
+            flush()
+            mathbuf = []
+            continue
         if not s:
             flush()
             continue
@@ -117,8 +141,10 @@ def nice_date(d):
 
 
 # ---------- page shell ----------
-def layout(title, body, depth=0, active="", progress=False):
+def layout(title, body, depth=0, active="", progress=False, math=False):
     up = "../" * depth
+    katex_css = f'<link rel="stylesheet" href="{up}vendor/katex/katex.min.css">\n' if math else ""
+    katex_js = f'<script src="{up}vendor/katex/katex.min.js"></script>\n' if math else ""
 
     def nav(href, label, key):
         on = ' class="on"' if active == key else ""
@@ -134,8 +160,9 @@ def layout(title, body, depth=0, active="", progress=False):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{up}style.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+{katex_css}<link rel="stylesheet" href="{up}style.css">
 <script>try{{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 </head><body>
 {bar}
@@ -144,7 +171,7 @@ def layout(title, body, depth=0, active="", progress=False):
 <button id="theme" aria-label="Switch light or dark theme">Dark</button></nav></header>
 {body}
 <footer>&copy; {html.escape(SITE_NAME)}{total}</footer>
-{gc_script}<script src="{up}site.js"></script>
+{gc_script}{katex_js}<script src="{up}site.js"></script>
 </body></html>"""
 
 
@@ -175,6 +202,8 @@ def main(private_preview=False):
     (docs / "posts").mkdir(parents=True)
     shutil.copy(ROOT / "style.css", docs / "style.css")
     shutil.copy(ROOT / "site.js", docs / "site.js")
+    if (ROOT / "vendor").exists():
+        shutil.copytree(ROOT / "vendor", docs / "vendor")
 
     if (ROOT / "images").exists():
         hide = set() if private_preview else priv_imgs - pub_imgs
@@ -221,7 +250,7 @@ def main(private_preview=False):
 <p class="back"><a href="../index.html">&larr; All articles</a><a class="totop" href="#">&uarr; Back to top</a></p>
 </article>{toc}</div>"""
         (docs / "posts" / f"{p.stem}.html").write_text(
-            layout(f"{title} | {SITE_NAME}", art, 1, progress=True), encoding="utf-8")
+            layout(f"{title} | {SITE_NAME}", art, 1, progress=True, math='class="math' in content), encoding="utf-8")
         posts.append(dict(date=date, title=title, slug=p.stem, tags=tags, mins=mins,
                           summary=meta.get("summary", ""), private=is_private))
     posts.sort(key=lambda x: x["date"], reverse=True)

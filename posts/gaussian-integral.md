@@ -6,7 +6,7 @@ summary: How squaring the Gaussian integral turns it into a double integral that
 ---
 One of the most famous integrals in mathematics is the Gaussian integral:
 
-![I equals the integral from minus infinity to infinity of e to the power minus x squared, dx](images/gaussian-1.png){eq w=209}
+$$I = \int_{-\infty}^{\infty} e^{-x^{2}}\,dx$$
 
 Although it looks relatively simple, this integral can’t be evaluated using elementary integration techniques we learn in middle/high school. Surprisingly, after learning Calculus III I found that we can solve it by extending the problem into two dimensions and using polar coordinates.
 
@@ -18,11 +18,11 @@ For example, consider a surface described by the function **z = f (x , y)**. The
 
 We write this as:
 
-![The double integral over D of f(x, y) dA](images/gaussian-2.png){eq w=161}
+$$\iint_{D} f(x, y)\, dA$$
 
 Here, **dA** represents a tiny element of area. In Cartesian coordinates, we can write:
 
-![dA = dx dy](images/gaussian-3.png){eq w=145}
+$$dA = dx\, dy$$
 
 One advantage of double integrals is that we can change our coordinate system to simplify the calculation. For circular regions, polar coordinates are particularly useful.
 
@@ -36,9 +36,9 @@ In polar coordinates, we instead describe the point using its distance from the 
 
 The transformation is:
 
-![x = r cos θ](images/gaussian-5.png){eq w=125}
+$$x = r\cos\theta$$
 
-![y = r sin θ](images/gaussian-6.png){eq w=121}
+$$y = r\sin\theta$$
 
 But changing coordinates also changes how we measure area. In particular, the area element is no longer simply **dr dθ**.
 
@@ -46,15 +46,21 @@ To understand why, we use the **Jacobian determinant**.
 
 The Jacobian matrix is formed by taking the partial derivatives of **x** and **y** with respect to **r** and **θ**:
 
-![J = a 2 by 2 matrix with first row cos θ and minus r sin θ, and second row sin θ and r cos θ](images/gaussian-7.png){eq w=275}
+$$J = \begin{pmatrix} \cos\theta & -r\sin\theta \\ \sin\theta & r\cos\theta \end{pmatrix}$$
 
 Its determinant is:
 
-![det(J) = r cos² θ + r sin² θ = r(cos² θ + sin² θ) = r](images/gaussian-8.png){eq w=282}
+$$
+\begin{aligned}
+\det(J) &= r\cos^{2}\theta + r\sin^{2}\theta \\
+&= r(\cos^{2}\theta + \sin^{2}\theta) \\
+&= r
+\end{aligned}
+$$
 
 Therefore, the area element becomes:
 
-![dA = r dr dθ](images/gaussian-9.png){eq w=145}
+$$dA = r\, dr\, d\theta$$
 
 The factor **r** accounts for the stretching of area when we transform from Cartesian coordinates to polar coordinates.
 
@@ -62,22 +68,30 @@ The factor **r** accounts for the stretching of area when we transform from Cart
 
 Now, consider a disk centered at the origin with radius **a**. We want to evaluate:
 
-![The double integral over D_a of e to the power minus (x² + y²), dA](images/gaussian-10.png){eq w=184}
+$$\iint_{D_a} e^{-(x^{2}+y^{2})}\, dA$$
 
 Using polar coordinates, we know that:
 
-![x² + y² = r²](images/gaussian-11.png){eq w=157}
+$$x^{2} + y^{2} = r^{2}$$
 
 and
 
-![dA = r dr dθ](images/gaussian-12.png){eq w=152}
+$$dA = r\, dr\, d\theta$$
 
 Since we are integrating over a complete disk, our bounds are:
 
 - **r** goes from 0 to a
 - **θ** goes from 0 to 2π
 
-![The double integral over D_a equals the integral from 0 to 2π of the integral from 0 to a of e^(−r²) r dr dθ, which works out to π(1 − e^(−a²))](images/gaussian-13.png){eq w=245}
+$$
+\begin{aligned}
+&\iint_{D_a} e^{-(x^{2}+y^{2})}\, dA \\
+&= \int_{0}^{2\pi}\int_{0}^{a} e^{-r^{2}}\, r\, dr\, d\theta \\
+&= \int_{0}^{2\pi}\left[-\frac{1}{2}e^{-r^{2}}\right]_{0}^{a} d\theta \\
+&= \int_{0}^{2\pi}\frac{1}{2}\left(1-e^{-a^{2}}\right) d\theta \\
+&= \boxed{\pi\left(1-e^{-a^{2}}\right)}
+\end{aligned}
+$$
 
 ## 4. Let the radius approach infinity
 
@@ -85,7 +99,12 @@ As **a** approaches infinity, our disk expands to cover the entire plane.
 
 Since **e^(-a^2)** approaches zero, we obtain:
 
-![The double integral over the plane of e^(−(x²+y²)) dA equals the limit as a approaches infinity of π(1 − e^(−a²)), which equals π](images/gaussian-14.png){eq w=419}
+$$
+\begin{aligned}
+\iint_{\mathbb{R}^{2}} e^{-(x^{2}+y^{2})}\, dA &= \lim_{a\to\infty}\pi\left(1-e^{-a^{2}}\right) \\
+&= \boxed{\pi}
+\end{aligned}
+$$
 
 We have now evaluated the double integral over the entire plane!
 
@@ -93,27 +112,27 @@ We have now evaluated the double integral over the entire plane!
 
 Remember that our original goal was to evaluate:
 
-![I equals the integral from minus infinity to infinity of e to the power minus x squared, dx](images/gaussian-15.png){eq w=196}
+$$I = \int_{-\infty}^{\infty} e^{-x^{2}}\,dx$$
 
 The trick is to square this integral:
 
-![I squared equals the integral of e^(−x²) dx times the integral of e^(−y²) dy, both from minus infinity to infinity](images/gaussian-16.png){eq w=318}
+$$I^{2} = \left(\int_{-\infty}^{\infty} e^{-x^{2}}\,dx\right)\left(\int_{-\infty}^{\infty} e^{-y^{2}}\,dy\right)$$
 
 We introduce a second variable, **y**, because we are now working with a double integral.
 
 Combining the two integrals gives:
 
-![I squared equals the double integral over the plane of e^(−(x²+y²)) dA](images/gaussian-17.png){eq w=275}
+$$I^{2} = \iint_{\mathbb{R}^{2}} e^{-(x^{2}+y^{2})}\, dA$$
 
 But from our calculation using polar coordinates, we already know that this double integral equals π.
 
 Therefore:
 
-![I squared = π](images/gaussian-18.png){eq w=82}
+$$I^{2} = \pi$${key}
 
 Taking the positive square root, since the integrand is always positive:
 
-![The integral from minus infinity to infinity of e^(−x²) dx equals the square root of π](images/gaussian-19.png){eq w=216}
+$$\int_{-\infty}^{\infty} e^{-x^{2}}\,dx = \sqrt{\pi}$${key}
 
 ## 6. Summary
 
@@ -133,11 +152,11 @@ Sometimes, the key to solving a difficult mathematical problem is not finding a 
 
 In A-level Further Statistics, I encountered the probability density function (PDF) for normal distribution:
 
-![f(x) = 1 over σ√(2π), times e to the power minus (x − μ)² over 2σ²](images/gaussian-20.png){eq w=228}
+$$f(x) = \frac{1}{\sigma\sqrt{2\pi}}\, e^{-\frac{(x-\mu)^{2}}{2\sigma^{2}}}$$
 
 In probability, a PDF must satisfy one fundamental condition:
 
-![The integral from minus infinity to infinity of f(x) dx equals 1](images/gaussian-21.png){eq w=167}
+$$\int_{-\infty}^{\infty} f(x)\,dx = 1$${key}
 
 Back then, I couldn't verify if the total area under the probability density curve for normal distribution equals 1. Now, after knowing about double integration, I'm able to integrate that PDF. How exciting this is!
 
