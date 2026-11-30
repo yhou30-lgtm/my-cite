@@ -67,7 +67,10 @@
   if (q && grid) {
     var tag = "", cards = [].slice.call(grid.querySelectorAll("[data-text]")), none = document.getElementById("none");
     var author = document.getElementById("author"), count = document.getElementById("count");
+    var rand = document.getElementById("rand"), pick = document.getElementById("pick");
     var apply = function () {
+      // Changing any filter leaves "random" mode: the single quote goes away and the list returns.
+      if (pick) { pick.hidden = true; grid.hidden = false; }
       var s = q.value.trim().toLowerCase(), who = author ? author.value : "", shown = 0;
       cards.forEach(function (c) {
         var okTag = !tag || c.dataset.tags.split("|").indexOf(tag) > -1;
@@ -96,7 +99,6 @@
     apply();
 
     // Random aphorism: picks from whatever the filters currently show.
-    var rand = document.getElementById("rand"), pick = document.getElementById("pick");
     if (rand && pick) {
       var body = document.getElementById("pick-body"), last = null;
       var show = function () {
@@ -109,11 +111,13 @@
         copy.hidden = false;
         body.replaceChildren(copy);
         pick.hidden = false;
+        grid.hidden = true;          // only the random quote is shown
+        if (none) none.hidden = true;
         pick.scrollIntoView({ block: "nearest" });
       };
       rand.addEventListener("click", show);
       document.getElementById("again").addEventListener("click", show);
-      document.getElementById("pick-close").addEventListener("click", function () { pick.hidden = true; rand.focus(); });
+      document.getElementById("pick-close").addEventListener("click", function () { apply(); rand.focus(); });
     }
   }
 })();
