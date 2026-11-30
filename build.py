@@ -286,6 +286,15 @@ def main(private_preview=False):
     print(f"Built {len(posts)} article(s) into {docs}")
     if skipped:
         print("Left out (private): " + ", ".join(skipped))
+        # The Markdown source and images are in the repo folder too. Warn if git would still publish them.
+        import subprocess
+        files = [f"posts/{n}" for n in skipped] + [f"images/{i}" for i in sorted(priv_imgs - pub_imgs)]
+        try:
+            tracked = subprocess.run(["git", "ls-files", "--"] + files, cwd=ROOT, capture_output=True, text=True).stdout.split()
+        except OSError:
+            tracked = []
+        for t in tracked:
+            print(f"WARNING: {t} is tracked by git, so it is public on GitHub. Run: git rm --cached {t}  and add it to .gitignore")
 
 
 main("--private" in sys.argv)
