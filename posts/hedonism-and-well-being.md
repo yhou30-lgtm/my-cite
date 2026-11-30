@@ -2,6 +2,7 @@
 title: Is Pleasure All There Is to a Good Life?
 date: 2026-11-20
 tags: Philosophy
+visibility: private
 summary: A reading of Fletcher's chapter on hedonism: the arguments for it, the experience machine, and why feeling good may not be enough.
 ---
 What does it mean to live a good life?
