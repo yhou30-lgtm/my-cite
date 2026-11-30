@@ -1,6 +1,9 @@
 """Builds the site. Run: python build.py   Then open docs/index.html
-Articles: Markdown files in posts/.  About page: about.md."""
-import re, html, shutil
+Articles: Markdown files in posts/.  About page: about.md.
+Privacy: add `visibility: private` to a post's top block. `python build.py` (public site, docs/)
+leaves private posts and their images out. `python build.py --private` builds a full copy
+with private posts into preview/ (never pushed) for reading on this computer only."""
+import re, html, shutil, sys
 from pathlib import Path
 from datetime import datetime
 
@@ -145,19 +148,46 @@ def layout(title, body, depth=0, active="", progress=False):
 </body></html>"""
 
 
-def main():
-    docs = ROOT / "docs"
+def visibility(meta, path):
+    v = meta.get("visibility", "public").strip().lower()
+    if v not in ("public", "private"):
+        sys.exit(f"{path.name}: visibility must be 'public' or 'private', not '{v}'. Nothing was built.")
+    return v
+
+
+def images_in(text):
+    return set(re.findall(r"images/([^\s)\"']+)", text))
+
+
+def main(private_preview=False):
+    global GOATCOUNTER
+    if private_preview:
+        GOATCOUNTER = ""               # do not count your own reading
+    # Images used only by private posts must not reach the public site.
+    sources = sorted((ROOT / "posts").glob("*.md"))
+    pub_imgs, priv_imgs = images_in((ROOT / "about.md").read_text(encoding="utf-8")), set()
+    for p in sources:
+        m, b = parse(p)
+        (priv_imgs if visibility(m, p) == "private" else pub_imgs).update(images_in(b))
+    docs = ROOT / ("preview" if private_preview else "docs")
     if docs.exists():
         shutil.rmtree(docs)
     (docs / "posts").mkdir(parents=True)
     shutil.copy(ROOT / "style.css", docs / "style.css")
     shutil.copy(ROOT / "site.js", docs / "site.js")
-    if (ROOT / "images").exists():
-        shutil.copytree(ROOT / "images", docs / "images")
 
-    posts = []
-    for p in sorted((ROOT / "posts").glob("*.md")):
+    if (ROOT / "images").exists():
+        hide = set() if private_preview else priv_imgs - pub_imgs
+        shutil.copytree(ROOT / "images", docs / "images",
+                        ignore=lambda d, names: [n for n in names if n in hide])
+
+    posts, skipped = [], []
+    for p in sources:
         meta, body = parse(p)
+        is_private = visibility(meta, p) == "private"
+        if is_private and not private_preview:
+            skipped.append(p.name)
+            continue
         title = meta.get("title", p.stem)
         date = meta.get("date", "")
         tags = [t.strip() for t in meta.get("tags", "").split(",") if t.strip()]
@@ -178,7 +208,7 @@ def main():
             links += "</div></div>" if open_grp else ""
             toc = f'<aside class="toc"><div class="toc-h">On this page</div>{links}</aside>'
             toc_inline = f'<details class="toc toc-inline"><summary>On this page</summary>{links}</details>'
-        tagline = " · ".join(html.escape(t) for t in tags)
+        tagline = " · ".join(html.escape(t) for t in (["Private"] if is_private else []) + tags)
         cls = " poem" if poem else ""
         wrap = " has-toc" if toc else ""
         art = f"""<div class="post-wrap{wrap}">
@@ -193,7 +223,7 @@ def main():
         (docs / "posts" / f"{p.stem}.html").write_text(
             layout(f"{title} | {SITE_NAME}", art, 1, progress=True), encoding="utf-8")
         posts.append(dict(date=date, title=title, slug=p.stem, tags=tags, mins=mins,
-                          summary=meta.get("summary", "")))
+                          summary=meta.get("summary", ""), private=is_private))
     posts.sort(key=lambda x: x["date"], reverse=True)
 
     alltags = sorted({t for x in posts for t in x["tags"]})
@@ -205,7 +235,7 @@ def main():
         summ = f'<p class="sum">{html.escape(x["summary"])}</p>' if x["summary"] else ""
         cards += (
             f'<a class="card" href="posts/{x["slug"]}.html" data-tags="{html.escape("|".join(x["tags"]))}" data-text="{text}">'
-            f'<div class="tag">{html.escape(" · ".join(x["tags"]))}</div><h3>{html.escape(x["title"])}</h3>{summ}'
+            f'<div class="tag">{html.escape(" · ".join((["Private"] if x["private"] else []) + x["tags"]))}</div><h3>{html.escape(x["title"])}</h3>{summ}'
             f'<div class="meta">{x["mins"]} min read · {nice_date(x["date"])}</div></a>')
     if not cards:
         cards = '<p class="none">No articles yet.</p>'
@@ -254,6 +284,8 @@ def main():
              f'<div class="body">{acontent}</div></article></main>')
     (docs / "about.html").write_text(layout(f"About | {SITE_NAME}", about, 0, "about"), encoding="utf-8")
     print(f"Built {len(posts)} article(s) into {docs}")
+    if skipped:
+        print("Left out (private): " + ", ".join(skipped))
 
 
-main()
+main("--private" in sys.argv)
