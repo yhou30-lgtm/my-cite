@@ -65,7 +65,7 @@
   // Search, category chips and (on the aphorisms page) an author menu. All three combine.
   var q = document.getElementById("q"), grid = document.getElementById("grid");
   if (q && grid) {
-    var tag = "", cards = [].slice.call(grid.querySelectorAll(".card")), none = document.getElementById("none");
+    var tag = "", cards = [].slice.call(grid.querySelectorAll("[data-text]")), none = document.getElementById("none");
     var author = document.getElementById("author"), count = document.getElementById("count");
     var apply = function () {
       var s = q.value.trim().toLowerCase(), who = author ? author.value : "", shown = 0;
@@ -76,7 +76,12 @@
         c.hidden = !(okTag && okQ && okWho);
         if (!c.hidden) shown++;
       });
-      if (none) none.hidden = shown > 0 || !cards.length;
+      // The "no results" message exists only while a search or filter returns nothing.
+      if (none) {
+        var empty = shown === 0 && cards.length > 0;
+        none.textContent = empty ? "Nothing matches. Clear the search or choose All." : "";
+        none.hidden = !empty;
+      }
       if (count) count.textContent = shown === cards.length ? cards.length + " quotes" : shown + " of " + cards.length;
     };
     q.addEventListener("input", apply);

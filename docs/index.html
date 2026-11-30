@@ -4,24 +4,21 @@
 <title>Jack</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head><body>
 
-<header class="top"><a class="logo" href="index.html">Jack</a>
+<header class="top"><a class="logo" href="index.html" aria-label="Jack, home">jack<span>.</span></a>
 <nav><a href="index.html" class="on">Articles</a><a href="aphorisms.html">Aphorisms</a><a href="about.html">About</a>
 <button id="theme" aria-label="Switch light or dark theme">Dark</button></nav></header>
 <main class="home">
-<section class="mast"><div class="lab mono">Journal</div>
-<div><h1 class="hero">A collection of thoughts, ideas, and discoveries.</h1><p class="sub">Mathematics, poetry and philosophy.</p></div></section>
-<section class="sect"><h2 class="lab mono">About this journal</h2>
-<div class="prose"><p>Essays on mathematics, poetry and philosophy, and a collection of aphorisms with their sources.</p><p><a class="more" href="about.html">About the author &rarr;</a></p></div></section>
-<section class="sect" id="articles"><h2 class="lab mono">Articles <span class="count">2</span></h2>
-<div><div class="tools"><input id="q" type="search" placeholder="Search articles" aria-label="Search articles"></div>
+<section class="intro"><p class="eyebrow">Articles and aphorisms</p>
+<h1 class="hero">A collection of thoughts, ideas, and discoveries.</h1><p class="sub">Mathematics, poetry and philosophy.</p></section>
+<section class="listing"><div class="tools"><input id="q" type="search" placeholder="Search articles" aria-label="Search articles"></div>
 <div class="chips"><button class="chip on" data-tag="">All</button><button class="chip" data-tag="Mathematics">Mathematics</button><button class="chip" data-tag="Poetry">Poetry</button></div>
-<div class="grid" id="grid"><a class="card" href="posts/do-not-go-gentle.html" data-tags="Poetry" data-text="analysis of &quot;do not go gentle into that good night&quot; a section-by-section reading of dylan thomas&#x27;s villanelle, from its context to its themes and techniques. poetry"><div class="cmeta mono"><span class="ccat">Poetry</span><span>20 Nov 2026</span></div><h3>Analysis of &quot;Do Not Go Gentle into That Good Night&quot;</h3><p class="sum">A section-by-section reading of Dylan Thomas&#x27;s villanelle, from its context to its themes and techniques.</p><div class="cfoot mono">18 min read</div></a><a class="card" href="posts/gaussian-integral.html" data-tags="Mathematics" data-text="the gaussian integral: a beautiful application of double integrals and polar coordinates how squaring the gaussian integral turns it into a double integral that polar coordinates can solve. mathematics"><div class="cmeta mono"><span class="ccat">Mathematics</span><span>19 Nov 2026</span></div><h3>The Gaussian Integral: A Beautiful Application of Double Integrals and Polar Coordinates</h3><p class="sum">How squaring the Gaussian integral turns it into a double integral that polar coordinates can solve.</p><div class="cfoot mono">4 min read</div></a></div>
-<p class="none" id="none" hidden>Nothing matches that. Clear the search or choose All.</p></div></section></main>
+<div class="list" id="grid"><a class="item" href="posts/do-not-go-gentle.html" data-tags="Poetry" data-text="analysis of &quot;do not go gentle into that good night&quot; a section-by-section reading of dylan thomas&#x27;s villanelle, from its context to its themes and techniques. poetry"><div class="im mono"><span class="icat">Poetry</span><span>20 Nov 2026</span></div><div class="ib"><h3>Analysis of &quot;Do Not Go Gentle into That Good Night&quot;</h3><p class="sum">A section-by-section reading of Dylan Thomas&#x27;s villanelle, from its context to its themes and techniques.</p></div><div class="ir mono">18 min read</div></a><a class="item" href="posts/gaussian-integral.html" data-tags="Mathematics" data-text="the gaussian integral: a beautiful application of double integrals and polar coordinates how squaring the gaussian integral turns it into a double integral that polar coordinates can solve. mathematics"><div class="im mono"><span class="icat">Mathematics</span><span>19 Nov 2026</span></div><div class="ib"><h3>The Gaussian Integral: A Beautiful Application of Double Integrals and Polar Coordinates</h3><p class="sum">How squaring the Gaussian integral turns it into a double integral that polar coordinates can solve.</p></div><div class="ir mono">4 min read</div></a></div>
+<p class="none" id="none" role="status" hidden></p></section></main>
 <footer>&copy; Jack<span class="views" data-views="TOTAL" hidden> &middot; <b></b> views</span></footer>
 <script data-goatcounter="https://yhou30.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="site.js"></script>

@@ -11,7 +11,7 @@ ROOT = Path(__file__).parent
 SITE_NAME = "Jack"                 # change to your full name
 HEADLINE = "A collection of thoughts, ideas, and discoveries."
 SUBLINE = "Mathematics, poetry and philosophy."
-PURPOSE = "Essays on mathematics, poetry and philosophy, and a collection of aphorisms with their sources."
+EYEBROW = "Articles and aphorisms"
 GOATCOUNTER = "yhou30"                   # your GoatCounter site code, e.g. "jack" for jack.goatcounter.com. Empty = no counting.
 
 
@@ -185,12 +185,12 @@ def layout(title, body, depth=0, active="", progress=False, math=False):
 <title>{html.escape(title)}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 {katex_css}<link rel="stylesheet" href="{up}style.css">
 <script>try{{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 </head><body>
 {bar}
-<header class="top"><a class="logo" href="{up}index.html">{html.escape(SITE_NAME)}</a>
+<header class="top"><a class="logo" href="{up}index.html" aria-label="{html.escape(SITE_NAME)}, home">{html.escape(SITE_NAME.lower())}<span>.</span></a>
 <nav>{nav("index.html", "Articles", "home")}{nav("aphorisms.html", "Aphorisms", "aphorisms")}{nav("about.html", "About", "about")}
 <button id="theme" aria-label="Switch light or dark theme">Dark</button></nav></header>
 {body}
@@ -299,28 +299,25 @@ def main(private_preview=False):
     alltags = sorted({t for x in posts for t in x["tags"]})
     chips = '<button class="chip on" data-tag="">All</button>' + "".join(
         f'<button class="chip" data-tag="{html.escape(t)}">{html.escape(t)}</button>' for t in alltags)
-    cards = ""
+    items = ""
     for x in posts:
         text = html.escape((x["title"] + " " + x["summary"] + " " + " ".join(x["tags"])).lower())
         summ = f'<p class="sum">{html.escape(x["summary"])}</p>' if x["summary"] else ""
-        cards += (
-            f'<a class="card" href="posts/{x["slug"]}.html" data-tags="{html.escape("|".join(x["tags"]))}" data-text="{text}">'
-            f'<div class="cmeta mono"><span class="ccat">{html.escape(" · ".join((["Private"] if x["private"] else []) + x["tags"]))}</span>'
+        items += (
+            f'<a class="item" href="posts/{x["slug"]}.html" data-tags="{html.escape("|".join(x["tags"]))}" data-text="{text}">'
+            f'<div class="im mono"><span class="icat">{html.escape(" · ".join((["Private"] if x["private"] else []) + x["tags"]))}</span>'
             f'<span>{nice_date(x["date"])}</span></div>'
-            f'<h3>{html.escape(x["title"])}</h3>{summ}'
-            f'<div class="cfoot mono">{x["mins"]} min read</div></a>')
-    if not cards:
-        cards = '<p class="none">No articles yet.</p>'
+            f'<div class="ib"><h3>{html.escape(x["title"])}</h3>{summ}</div>'
+            f'<div class="ir mono">{x["mins"]} min read</div></a>')
+    if not items:
+        items = '<p class="empty">No articles yet.</p>'
     home = f"""<main class="home">
-<section class="mast"><div class="lab mono">Journal</div>
-<div><h1 class="hero">{HEADLINE}</h1><p class="sub">{html.escape(SUBLINE)}</p></div></section>
-<section class="sect"><h2 class="lab mono">About this journal</h2>
-<div class="prose"><p>{html.escape(PURPOSE)}</p><p><a class="more" href="about.html">About the author &rarr;</a></p></div></section>
-<section class="sect" id="articles"><h2 class="lab mono">Articles <span class="count">{len(posts)}</span></h2>
-<div><div class="tools"><input id="q" type="search" placeholder="Search articles" aria-label="Search articles"></div>
+<section class="intro"><p class="eyebrow">{html.escape(EYEBROW)}</p>
+<h1 class="hero">{HEADLINE}</h1><p class="sub">{html.escape(SUBLINE)}</p></section>
+<section class="listing"><div class="tools"><input id="q" type="search" placeholder="Search articles" aria-label="Search articles"></div>
 <div class="chips">{chips}</div>
-<div class="grid" id="grid">{cards}</div>
-<p class="none" id="none" hidden>Nothing matches that. Clear the search or choose All.</p></div></section></main>"""
+<div class="list" id="grid">{items}</div>
+<p class="none" id="none" role="status" hidden></p></section></main>"""
     (docs / "index.html").write_text(layout(SITE_NAME, home, 0, "home"), encoding="utf-8")
 
     def curly(t):
@@ -347,7 +344,7 @@ def main(private_preview=False):
             if not shown.lstrip().startswith("“"):
                 shown = "“" + shown + "”"
             srcline = f'<span class="src mono">{html.escape(src)}</span>' if src else ""
-            qcards += (f'<figure class="card quote" data-tags="{html.escape(cat)}" data-who="{html.escape(key)}" data-text="{low}">'
+            qcards += (f'<figure class="quote" data-tags="{html.escape(cat)}" data-who="{html.escape(key)}" data-text="{low}">'
                        f'<div class="tag mono">{html.escape(cat)}</div>'
                        f'<blockquote><p>{shown}</p></blockquote>'
                        f'<figcaption><span class="who">{html.escape(who)}</span>{srcline}</figcaption></figure>')
@@ -356,19 +353,18 @@ def main(private_preview=False):
     qopts = '<option value="">All authors</option>' + "".join(
         f'<option value="{html.escape(k)}">{html.escape(k)} ({n})</option>' for k, n in sorted(qwho.items()))
     if not qcards:
-        qcards = '<p class="none">No aphorisms yet.</p>'
+        qcards = '<p class="empty">No aphorisms yet.</p>'
     aph = f"""<main class="home">
-<section class="mast"><div class="lab mono">Collection</div>
-<div><h1 class="hero">Aphorisms</h1><p class="sub">Lines worth keeping, from philosophers, investors and poets.</p></div></section>
-<section class="sect"><h2 class="lab mono">Browse <span class="count" id="count"></span></h2>
-<div><div class="tools"><input id="q" type="search" placeholder="Search aphorisms" aria-label="Search aphorisms">
+<section class="intro"><p class="eyebrow">Collection</p>
+<h1 class="hero">Aphorisms</h1><p class="sub">Lines worth keeping, from philosophers, investors and poets.</p></section>
+<section class="listing"><div class="tools"><input id="q" type="search" placeholder="Search aphorisms" aria-label="Search aphorisms">
 <select id="author" aria-label="Filter by author">{qopts}</select>
-<button class="chip" id="rand" type="button">Random one</button></div>
+<button class="chip" id="rand" type="button">Random one</button><span class="count mono" id="count"></span></div>
 <div class="chips">{qchips}</div>
 <aside class="pick" id="pick" hidden aria-live="polite"><div id="pick-body"></div>
 <div class="pick-actions"><button class="chip" id="again" type="button">Another</button><button class="chip" id="pick-close" type="button">Close</button></div></aside>
-<div class="grid qgrid" id="grid">{qcards}</div>
-<p class="none" id="none" hidden>Nothing matches that. Clear the search, or choose All and All authors.</p></div></section></main>"""
+<div class="qgrid" id="grid">{qcards}</div>
+<p class="none" id="none" role="status" hidden></p></section></main>"""
     (docs / "aphorisms.html").write_text(layout(f"Aphorisms | {SITE_NAME}", aph, 0, "aphorisms"), encoding="utf-8")
 
     # About page: the text before the first "## " is the opening; each "## Heading" becomes a labelled section.
@@ -376,9 +372,9 @@ def main(private_preview=False):
     chunks = re.split(r"^##[ \t]+(.+)$", ab.strip(), flags=re.M)
     lede, _ = md(chunks[0])
     secs = "".join(
-        f'<section class="sect"><h2 class="lab mono">{html.escape(chunks[i].strip())}</h2>'
+        f'<section class="asec"><h2 class="mono">{html.escape(chunks[i].strip())}</h2>'
         f'<div class="prose">{md(chunks[i + 1])[0]}</div></section>' for i in range(1, len(chunks) - 1, 2))
-    about = (f'<main class="home"><section class="mast"><h1 class="lab mono">{html.escape(am.get("title", "About"))}</h1>'
+    about = (f'<main class="home"><section class="intro"><h1 class="eyebrow">{html.escape(am.get("title", "About"))}</h1>'
              f'<div class="lede">{lede}</div></section>{secs}</main>')
     (docs / "about.html").write_text(layout(f"About | {SITE_NAME}", about, 0, "about"), encoding="utf-8")
     print(f"Built {len(posts)} article(s) into {docs}")
