@@ -10,7 +10,7 @@ from datetime import datetime
 ROOT = Path(__file__).parent
 SITE_NAME = "Jack"                 # change to your full name
 HEADLINE = "A collection of thoughts, ideas, and discoveries."
-SUBLINE = "Mathematics, poetry and philosophy."
+SUBLINE = "Mathematics, Economics, Literature and Philosophy"
 EYEBROW = "Articles and aphorisms"
 GOATCOUNTER = "yhou30"                   # your GoatCounter site code, e.g. "jack" for jack.goatcounter.com. Empty = no counting.
 
