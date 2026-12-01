@@ -269,7 +269,7 @@ def main(private_preview=False):
         if not poem and len([h for h in heads if h[0] == 2]) >= 2:
             links, open_grp = "", False
             for n, t, sid in heads:
-                a = f'<a class="l{n}" href="#{sid}">{html.escape(t)}</a>'
+                a = f'<a class="l{n}" href="#{sid}">{inline(t)}</a>'
                 if n == 2:
                     links += ("</div></div>" if open_grp else "") + f'<div class="grp">{a}<div class="subs">'
                     open_grp = True
