@@ -110,7 +110,7 @@ def md(text, poem=False):
             flush()
             src = im.group(2)
             if not re.match(r"(https?:)?//|\.\./", src):
-                src = "../" + src      # images/x.jpg is written relative to the site folder
+                src = "../../" + src      # images/x.jpg is written relative to the site folder
             cap = f"<figcaption>{html.escape(im.group(3))}</figcaption>" if im.group(3) else ""
             opts = (im.group(4) or "").split()
             cls = ' class="eq"' if "eq" in opts else ""
@@ -178,7 +178,7 @@ def layout(title, body, depth=0, active="", progress=False, math=False):
 
     def nav(href, label, key):
         on = ' class="on"' if active == key else ""
-        return f'<a href="{up}{href}"{on}>{label}</a>'
+        return f'<a href="{up}{href}"{on}>{label}</a>' if (up or href) else f'<a href="./"{on}>{label}</a>'
 
     bar = '<div id="progress"></div>' if progress else ""
     gc_attr = f' data-gc="{GOATCOUNTER}"' if GOATCOUNTER else ""
@@ -196,13 +196,24 @@ def layout(title, body, depth=0, active="", progress=False, math=False):
 <script>try{{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 </head><body>
 {bar}
-<header class="top"><a class="logo" href="{up}index.html" aria-label="{html.escape(SITE_NAME)}, home">{html.escape(SITE_NAME.lower())}<span>.</span></a>
-<nav>{nav("index.html", "Articles", "home")}{nav("aphorisms.html", "Aphorisms", "aphorisms")}{nav("about.html", "About", "about")}
+<header class="top"><a class="logo" href="{up or './'}" aria-label="{html.escape(SITE_NAME)}, home">{html.escape(SITE_NAME.lower())}<span>.</span></a>
+<nav>{nav("", "Articles", "home")}{nav("aphorisms/", "Aphorisms", "aphorisms")}{nav("about/", "About", "about")}
 <button id="theme" aria-label="Switch light or dark theme">Dark</button></nav></header>
 {body}
 <footer>&copy; {html.escape(SITE_NAME)}{total}</footer>
 {gc_script}{katex_js}<script src="{up}site.js"></script>
 </body></html>"""
+
+
+def write_redirect(path, target):
+    """Old .html address: sends visitors (and the #section they asked for) to the clean URL."""
+    path.write_text(
+        '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+        '<title>Redirecting</title><meta name="robots" content="noindex">'
+        f'<link rel="canonical" href="{target}">'
+        f'<meta http-equiv="refresh" content="0; url={target}">'
+        f'<script>location.replace("{target}"+location.hash)</script>'
+        f'</head><body><p><a href="{target}">Continue</a></p></body></html>', encoding="utf-8")
 
 
 def visibility(meta, path):
@@ -278,7 +289,7 @@ def main(private_preview=False):
 {toc_inline}
 <div class="body">{content}</div>
 <!--RELATED-->
-<p class="back"><a href="../index.html">&larr; All articles</a><a class="totop" href="#">&uarr; Back to top</a></p>
+<p class="back"><a href="../../">&larr; All articles</a><a class="totop" href="#">&uarr; Back to top</a></p>
 </article>{toc}</div>"""
         pages.append(dict(slug=p.stem, title=title, art=art, math=('class="math' in content or 'class="imath' in content)))
         posts.append(dict(date=date, title=title, slug=p.stem, tags=tags, mins=mins,
@@ -293,14 +304,16 @@ def main(private_preview=False):
         rel = ""
         if others:
             items = "".join(
-                f'<a class="rel-item" href="{x["slug"]}.html"><span class="mono">'
+                f'<a class="rel-item" href="../{x["slug"]}/"><span class="mono">'
                 f'{html.escape(" · ".join((["Private"] if x["private"] else []) + x["tags"]))}</span>'
                 f'<b>{html.escape(x["title"])}</b><span class="mono">{x["mins"]} min read · {nice_date(x["date"])}</span></a>'
                 for x in others)
             rel = f'<section class="rel"><h2 class="mono">Keep reading</h2>{items}</section>'
-        (docs / "posts" / f"{pg['slug']}.html").write_text(
-            layout(f"{pg['title']} | {SITE_NAME}", pg["art"].replace("<!--RELATED-->", rel), 1,
+        (docs / "posts" / pg["slug"]).mkdir(parents=True, exist_ok=True)
+        (docs / "posts" / pg["slug"] / "index.html").write_text(
+            layout(f"{pg['title']} | {SITE_NAME}", pg["art"].replace("<!--RELATED-->", rel), 2,
                    progress=True, math=pg["math"]), encoding="utf-8")
+        write_redirect(docs / "posts" / f"{pg['slug']}.html", pg["slug"] + "/")
 
     alltags = sorted({t for x in posts for t in x["tags"]})
     chips = '<button class="chip on" data-tag="">All</button>' + "".join(
@@ -310,7 +323,7 @@ def main(private_preview=False):
         text = html.escape((x["title"] + " " + x["summary"] + " " + " ".join(x["tags"])).lower())
         summ = f'<p class="sum">{html.escape(x["summary"])}</p>' if x["summary"] else ""
         items += (
-            f'<a class="item" href="posts/{x["slug"]}.html" data-tags="{html.escape("|".join(x["tags"]))}" data-text="{text}">'
+            f'<a class="item" href="posts/{x["slug"]}/" data-tags="{html.escape("|".join(x["tags"]))}" data-text="{text}">'
             f'<div class="im mono"><span class="icat">{html.escape(" · ".join((["Private"] if x["private"] else []) + x["tags"]))}</span>'
             f'<span>{nice_date(x["date"])}</span></div>'
             f'<div class="ib"><h3>{html.escape(x["title"])}</h3>{summ}</div>'
@@ -371,7 +384,9 @@ def main(private_preview=False):
 <div class="pick-actions"><button class="chip" id="again" type="button">Another</button><button class="chip" id="pick-close" type="button">Close</button></div></aside>
 <div class="qgrid" id="grid">{qcards}</div>
 <p class="none" id="none" role="status" hidden></p></section></main>"""
-    (docs / "aphorisms.html").write_text(layout(f"Aphorisms | {SITE_NAME}", aph, 0, "aphorisms"), encoding="utf-8")
+    (docs / "aphorisms").mkdir(exist_ok=True)
+    (docs / "aphorisms" / "index.html").write_text(layout(f"Aphorisms | {SITE_NAME}", aph, 1, "aphorisms"), encoding="utf-8")
+    write_redirect(docs / "aphorisms.html", "aphorisms/")
 
     # About page: the text before the first "## " is the opening; each "## Heading" becomes a labelled section.
     am, ab = parse(ROOT / "about.md")
@@ -382,7 +397,9 @@ def main(private_preview=False):
         f'<div class="prose">{md(chunks[i + 1])[0]}</div></section>' for i in range(1, len(chunks) - 1, 2))
     about = (f'<main class="home"><section class="intro"><h1 class="eyebrow">{html.escape(am.get("title", "About"))}</h1>'
              f'<div class="lede">{lede}</div></section>{secs}</main>')
-    (docs / "about.html").write_text(layout(f"About | {SITE_NAME}", about, 0, "about"), encoding="utf-8")
+    (docs / "about").mkdir(exist_ok=True)
+    (docs / "about" / "index.html").write_text(layout(f"About | {SITE_NAME}", about, 1, "about"), encoding="utf-8")
+    write_redirect(docs / "about.html", "about/")
     print(f"Built {len(posts)} article(s) into {docs}")
     if skipped:
         print("Left out (private): " + ", ".join(skipped))

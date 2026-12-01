@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" data-gc="yhou30"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Gaussian Integral: A Beautiful Application of Double Integrals and Polar Coordinates | Jack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../style.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head><body>
+<div id="progress"></div>
+<header class="top"><a class="logo" href="../../" aria-label="Jack, home">jack<span>.</span></a>
+<nav><a href="../../">Articles</a><a href="../../aphorisms/">Aphorisms</a><a href="../../about/">About</a>
+<button id="theme" aria-label="Switch light or dark theme">Dark</button></nav></header>
+<div class="post-wrap has-toc">
+<article class="post">
+<div class="tag">Mathematics</div>
+<h1>The Gaussian Integral: A Beautiful Application of Double Integrals and Polar Coordinates</h1>
+<div class="meta">19 Nov 2026 · 4 min read<span class="views" data-views="PAGE" hidden> · <b></b> views</span></div>
+<details class="toc toc-inline"><summary>On this page</summary><div class="grp"><a class="l2" href="#1-a-quick-introduction-to-double-integrals">1. A quick introduction to double integrals</a><div class="subs"></div></div><div class="grp"><a class="l2" href="#2-changing-coordinates-the-jacobian-determinant">2. Changing coordinates: The Jacobian determinant</a><div class="subs"></div></div><div class="grp"><a class="l2" href="#3-evaluate-a-double-integral-over-a-disk">3. Evaluate a double integral over a disk</a><div class="subs"></div></div><div class="grp"><a class="l2" href="#4-let-the-radius-approach-infinity">4. Let the radius approach infinity</a><div class="subs"></div></div><div class="grp"><a class="l2" href="#5-connect-it-back-to-the-original-integral">5. Connect it back to the original integral</a><div class="subs"></div></div><div class="grp"><a class="l2" href="#6-summary">6. Summary</a><div class="subs"></div></div><div class="grp"><a class="l2" href="#7-extension">7. Extension</a><div class="subs"></div></div></details>
+<div class="body"><p>One of the most famous integrals in mathematics is the Gaussian integral:</p>
+<div class="math">I = \int_{-\infty}^{\infty} e^{-x^{2}}\,dx</div>
+<p>Although it looks relatively simple, this integral can’t be evaluated using elementary integration techniques we learn in middle/high school. Surprisingly, after learning Calculus III I found that we can solve it by extending the problem into two dimensions and using polar coordinates.</p>
+<h2 id="1-a-quick-introduction-to-double-integrals">1. A quick introduction to double integrals</h2>
+<p>A single integral adds up quantities along a one-dimensional interval. A double integral extends this idea to a two-dimensional region.</p>
+<p>For example, consider a surface described by the function <strong>z = f (x , y)</strong>. The double integral of this function over a region <strong>D</strong> represents the volume beneath the surface and above that region.</p>
+<p>We write this as:</p>
+<div class="math">\iint_{D} f(x, y)\, dA</div>
+<p>Here, <strong>dA</strong> represents a tiny element of area. In Cartesian coordinates, we can write:</p>
+<div class="math">dA = dx\, dy</div>
+<p>One advantage of double integrals is that we can change our coordinate system to simplify the calculation. For circular regions, polar coordinates are particularly useful.</p>
+<h2 id="2-changing-coordinates-the-jacobian-determinant">2. Changing coordinates: The Jacobian determinant</h2>
+<p>In Cartesian coordinates, a point is described by its horizontal and vertical coordinates, <strong>x</strong> and <strong>y</strong>.</p>
+<p>In polar coordinates, we instead describe the point using its distance from the origin, <strong>r</strong>, and its angle, <strong>θ</strong>.</p>
+<figure class="eq"><img src="../../images/gaussian-4.png" alt="Handwritten notes on changing variables in a double integral: a map T from a region D* to a region D, the matrix DT, the Jacobian determinant, and the change of variables theorem" loading="lazy"></figure>
+<p>The transformation is:</p>
+<div class="math">x = r\cos\theta</div>
+<div class="math">y = r\sin\theta</div>
+<p>But changing coordinates also changes how we measure area. In particular, the area element is no longer simply <strong>dr dθ</strong>.</p>
+<p>To understand why, we use the <strong>Jacobian determinant</strong>.</p>
+<p>The Jacobian matrix is formed by taking the partial derivatives of <strong>x</strong> and <strong>y</strong> with respect to <strong>r</strong> and <strong>θ</strong>:</p>
+<div class="math">J = \begin{pmatrix} \cos\theta &amp; -r\sin\theta \\ \sin\theta &amp; r\cos\theta \end{pmatrix}</div>
+<p>Its determinant is:</p>
+<div class="math">\begin{aligned}
+\det(J) &amp;= r\cos^{2}\theta + r\sin^{2}\theta \\
+&amp;= r(\cos^{2}\theta + \sin^{2}\theta) \\
+&amp;= r
+\end{aligned}</div>
+<p>Therefore, the area element becomes:</p>
+<div class="math">dA = r\, dr\, d\theta</div>
+<p>The factor <strong>r</strong> accounts for the stretching of area when we transform from Cartesian coordinates to polar coordinates.</p>
+<h2 id="3-evaluate-a-double-integral-over-a-disk">3. Evaluate a double integral over a disk</h2>
+<p>Now, consider a disk centered at the origin with radius <strong>a</strong>. We want to evaluate:</p>
+<div class="math">\iint_{D_a} e^{-(x^{2}+y^{2})}\, dA</div>
+<p>Using polar coordinates, we know that:</p>
+<div class="math">x^{2} + y^{2} = r^{2}</div>
+<p>and</p>
+<div class="math">dA = r\, dr\, d\theta</div>
+<p>Since we are integrating over a complete disk, our bounds are:</p>
+<ul><li><strong>r</strong> goes from 0 to a</li><li><strong>θ</strong> goes from 0 to 2π</li></ul>
+<div class="math">\begin{aligned}
+&amp;\iint_{D_a} e^{-(x^{2}+y^{2})}\, dA \\
+&amp;= \int_{0}^{2\pi}\int_{0}^{a} e^{-r^{2}}\, r\, dr\, d\theta \\
+&amp;= \int_{0}^{2\pi}\left[-\frac{1}{2}e^{-r^{2}}\right]_{0}^{a} d\theta \\
+&amp;= \int_{0}^{2\pi}\frac{1}{2}\left(1-e^{-a^{2}}\right) d\theta \\
+&amp;= \boxed{\pi\left(1-e^{-a^{2}}\right)}
+\end{aligned}</div>
+<h2 id="4-let-the-radius-approach-infinity">4. Let the radius approach infinity</h2>
+<p>As <strong>a</strong> approaches infinity, our disk expands to cover the entire plane.</p>
+<p>Since <strong>e^(-a^2)</strong> approaches zero, we obtain:</p>
+<div class="math">\begin{aligned}
+\iint_{\mathbb{R}^{2}} e^{-(x^{2}+y^{2})}\, dA &amp;= \lim_{a\to\infty}\pi\left(1-e^{-a^{2}}\right) \\
+&amp;= \boxed{\pi}
+\end{aligned}</div>
+<p>We have now evaluated the double integral over the entire plane!</p>
+<h2 id="5-connect-it-back-to-the-original-integral">5. Connect it back to the original integral</h2>
+<p>Remember that our original goal was to evaluate:</p>
+<div class="math">I = \int_{-\infty}^{\infty} e^{-x^{2}}\,dx</div>
+<p>The trick is to square this integral:</p>
+<div class="math">I^{2} = \left(\int_{-\infty}^{\infty} e^{-x^{2}}\,dx\right)\left(\int_{-\infty}^{\infty} e^{-y^{2}}\,dy\right)</div>
+<p>We introduce a second variable, <strong>y</strong>, because we are now working with a double integral.</p>
+<p>Combining the two integrals gives:</p>
+<div class="math">I^{2} = \iint_{\mathbb{R}^{2}} e^{-(x^{2}+y^{2})}\, dA</div>
+<p>But from our calculation using polar coordinates, we already know that this double integral equals π.</p>
+<p>Therefore:</p>
+<div class="math key">I^{2} = \pi</div>
+<p>Taking the positive square root, since the integrand is always positive:</p>
+<div class="math key">\int_{-\infty}^{\infty} e^{-x^{2}}\,dx = \sqrt{\pi}</div>
+<h2 id="6-summary">6. Summary</h2>
+<p>The original one-dimensional integral is difficult to evaluate directly. However, by squaring it, transforming it into a double integral, and switching to polar coordinates, we can take advantage of the radial symmetry of the function.</p>
+<p>This problem demonstrates three important mathematical ideas:</p>
+<p><strong>(1) Double integrals:</strong> Extending integration from one dimension to two.</p>
+<p><strong>(2) The Jacobian determinant:</strong> Accounting for changes in area when transforming coordinates.</p>
+<p><strong>(3) Polar coordinates:</strong> Exploiting symmetry to simplify complicated integrals.</p>
+<p>Sometimes, the key to solving a difficult mathematical problem is not finding a more complicated technique, but looking at it from a different dimension.</p>
+<h2 id="7-extension">7. Extension</h2>
+<p>In A-level Further Statistics, I encountered the probability density function (PDF) for normal distribution:</p>
+<div class="math">f(x) = \frac{1}{\sigma\sqrt{2\pi}}\, e^{-\frac{(x-\mu)^{2}}{2\sigma^{2}}}</div>
+<p>In probability, a PDF must satisfy one fundamental condition:</p>
+<div class="math key">\int_{-\infty}^{\infty} f(x)\,dx = 1</div>
+<p>Back then, I couldn't verify if the total area under the probability density curve for normal distribution equals 1. Now, after knowing about double integration, I'm able to integrate that PDF. How exciting this is!</p>
+<p>There are more ways to compute the Gaussian integral, such as using gamma function, fourier transformation, complex analysis, and Feynman's trick. I'm absolutely thrilled to explore and share more about these methods in the future.</p></div>
+<section class="rel"><h2 class="mono">Keep reading</h2><a class="rel-item" href="../basel-problem-step-iii/"><span class="mono">Mathematics</span><b>From Complex Numbers to π²/6: The Basel Problem in STEP III</b><span class="mono">7 min read · 30 Nov 2026</span></a><a class="rel-item" href="../do-not-go-gentle/"><span class="mono">Literature</span><b>Analysis of &quot;Do Not Go Gentle into That Good Night&quot;</b><span class="mono">18 min read · 20 Nov 2026</span></a></section>
+<p class="back"><a href="../../">&larr; All articles</a><a class="totop" href="#">&uarr; Back to top</a></p>
+</article><aside class="toc"><div class="toc-h">On this page</div><div class="grp"><a class="l2" href="#1-a-quick-introduction-to-double-integrals">1. A quick introduction to double integrals</a><div class="subs"></div></div><div class="grp"><a class="l2" href="#2-changing-coordinates-the-jacobian-determinant">2. Changing coordinates: The Jacobian determinant</a><div class="subs"></div></div><div class="grp"><a class="l2" href="#3-evaluate-a-double-integral-over-a-disk">3. Evaluate a double integral over a disk</a><div class="subs"></div></div><div class="grp"><a class="l2" href="#4-let-the-radius-approach-infinity">4. Let the radius approach infinity</a><div class="subs"></div></div><div class="grp"><a class="l2" href="#5-connect-it-back-to-the-original-integral">5. Connect it back to the original integral</a><div class="subs"></div></div><div class="grp"><a class="l2" href="#6-summary">6. Summary</a><div class="subs"></div></div><div class="grp"><a class="l2" href="#7-extension">7. Extension</a><div class="subs"></div></div></aside></div>
+<footer>&copy; Jack<span class="views" data-views="TOTAL" hidden> &middot; <b></b> views</span></footer>
+<script data-goatcounter="https://yhou30.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../../vendor/katex/katex.min.js"></script>
+<script src="../../site.js"></script>
+</body></html>
