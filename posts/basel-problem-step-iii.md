@@ -10,7 +10,7 @@ The idea is to avoid summing the infinite series directly. Instead we build a po
 
 ## 1. Introduction: the connection to the Riemann Hypothesis
 
-The Riemann Hypothesis is one of the most famous unsolved problems in mathematics. It concerns the zeros of the Riemann zeta function, which is first defined by
+The Riemann Hypothesis is one of the most famous problems in mathematics. It concerns the zeros of the Riemann zeta function, which is first defined by
 
 $$\zeta(s)=\sum_{n=1}^{\infty}\frac{1}{n^s},\qquad \operatorname{Re}(s)>1.$$
 
@@ -23,6 +23,8 @@ and this sum has an exact value:
 $$\zeta(2)=\frac{\pi^2}{6}$${key}
 
 This is the Basel Problem, first solved by Leonhard Euler in 1734. To be precise, the Riemann Hypothesis is about the locations of the non-trivial zeros of $\zeta(s)$, not about this value. The Basel identity is a special value of the same function, which makes it a natural way into the subject.
+
+The Riemann Hypothesis has also just been in the news. On 20 November 2026, Levent Alpöge, a mathematician at Anthropic, publicly claimed a proof, developed with an internal version of Claude and written as Lean code. As of 30 November 2026, the Lean FRO and the Mathlib Initiative have said they have full confidence in it, but no complete human-readable account has been published, and I found no report of a Clay Mathematics Institute decision or journal acceptance. So it is best described as a machine-verified proof that mathematicians are still working to understand, not yet a settled result ([Wikipedia](https://en.wikipedia.org/wiki/Alp%C3%B6ge's_proof_of_the_Riemann_hypothesis), [Al Jazeera](https://www.aljazeera.com/news/2026/11/21/riemann-hypothesis-has-the-worlds-most-famous-maths-problem-been-cracked)).
 
 There are several proofs, including Fourier series and Euler's infinite product. Here we follow a different route, using complex numbers and trigonometry. It comes from Question 7 of the 2018 STEP III paper.
 

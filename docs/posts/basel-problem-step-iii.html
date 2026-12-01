@@ -22,13 +22,14 @@
 <div class="body"><p>A sum of reciprocal squares looks like pure number theory. Yet it can be settled with A-level tools: complex numbers, trigonometry, polynomial roots and inequalities.</p>
 <p>The idea is to avoid summing the infinite series directly. Instead we build a polynomial whose roots are trigonometric values, read off their sum with Vieta's formulas, and then let the number of terms go to infinity.</p>
 <h2 id="1-introduction-the-connection-to-the-riemann-hypothesis">1. Introduction: the connection to the Riemann Hypothesis</h2>
-<p>The Riemann Hypothesis is one of the most famous unsolved problems in mathematics. It concerns the zeros of the Riemann zeta function, which is first defined by</p>
+<p>The Riemann Hypothesis is one of the most famous problems in mathematics. It concerns the zeros of the Riemann zeta function, which is first defined by</p>
 <div class="math">\zeta(s)=\sum_{n=1}^{\infty}\frac{1}{n^s},\qquad \operatorname{Re}(s)&gt;1.</div>
 <p>The case <span class="imath">s=2</span> gives</p>
 <div class="math">\zeta(2)=1+\frac{1}{2^2}+\frac{1}{3^2}+\cdots</div>
 <p>and this sum has an exact value:</p>
 <div class="math key">\zeta(2)=\frac{\pi^2}{6}</div>
 <p>This is the Basel Problem, first solved by Leonhard Euler in 1734. To be precise, the Riemann Hypothesis is about the locations of the non-trivial zeros of <span class="imath">\zeta(s)</span>, not about this value. The Basel identity is a special value of the same function, which makes it a natural way into the subject.</p>
+<p>The Riemann Hypothesis has also just been in the news. On 20 November 2026, Levent Alpöge, a mathematician at Anthropic, publicly claimed a proof, developed with an internal version of Claude and written as Lean code. As of 30 November 2026, the Lean FRO and the Mathlib Initiative have said they have full confidence in it, but no complete human-readable account has been published, and I found no report of a Clay Mathematics Institute decision or journal acceptance. So it is best described as a machine-verified proof that mathematicians are still working to understand, not yet a settled result (<a href="https://en.wikipedia.org/wiki/Alp%C3%B6ge's_proof_of_the_Riemann_hypothesis">Wikipedia</a>, <a href="https://www.aljazeera.com/news/2026/11/21/riemann-hypothesis-has-the-worlds-most-famous-maths-problem-been-cracked">Al Jazeera</a>).</p>
 <p>There are several proofs, including Fourier series and Euler's infinite product. Here we follow a different route, using complex numbers and trigonometry. It comes from Question 7 of the 2018 STEP III paper.</p>
 <h2 id="2-the-plan">2. The plan</h2>
 <p>We want to prove</p>
