@@ -32,10 +32,16 @@ def inline(t):
 
 
 def _inline(t):
+    maths = []
+    def _stash(m):
+        maths.append('<span class="imath">' + html.escape(m.group(1), quote=False) + '</span>')
+        return "@@M%d@@" % (len(maths) - 1)
+    t = re.sub(r"\$([^$\n]+?)\$", _stash, t)
     t = html.escape(t, quote=False)
     t = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', t)
     t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
     t = re.sub(r"(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)", r"<em>\1</em>", t)
+    t = re.sub(r"@@M(\d+)@@", lambda m: maths[int(m.group(1))], t)
     return t
 
 
@@ -274,7 +280,7 @@ def main(private_preview=False):
 <!--RELATED-->
 <p class="back"><a href="../index.html">&larr; All articles</a><a class="totop" href="#">&uarr; Back to top</a></p>
 </article>{toc}</div>"""
-        pages.append(dict(slug=p.stem, title=title, art=art, math='class="math' in content))
+        pages.append(dict(slug=p.stem, title=title, art=art, math=('class="math' in content or 'class="imath' in content)))
         posts.append(dict(date=date, title=title, slug=p.stem, tags=tags, mins=mins,
                           summary=meta.get("summary", ""), private=is_private))
     posts.sort(key=lambda x: x["date"], reverse=True)

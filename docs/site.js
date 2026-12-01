@@ -17,6 +17,9 @@
     [].forEach.call(document.querySelectorAll(".math"), function (el) {
       try { katex.render(el.textContent, el, { displayMode: true, throwOnError: false }); } catch (e) {}
     });
+    [].forEach.call(document.querySelectorAll(".imath"), function (el) {
+      try { katex.render(el.textContent, el, { displayMode: false, throwOnError: false }); } catch (e) {}
+    });
   }
 
   var bar = document.getElementById("progress");
