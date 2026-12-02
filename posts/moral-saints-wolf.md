@@ -72,4 +72,4 @@ She then names a perspective that moral philosophy has ignored: **individual per
 
 ---
 
-Susan Wolf, "Moral Saints."
+Susan Wolf, "Moral Saints." ([Journal of Philosophy page](https://www.pdcnet.org/jphil/content/jphil_1982_0079_0008_0419_0439))
