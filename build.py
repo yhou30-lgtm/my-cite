@@ -240,13 +240,18 @@ def build_photos(docs):
             if line.strip() and not line.lstrip().startswith("#"):
                 name, _, cap = line.partition("|")
                 caps[name.strip()] = cap.strip()
-    files = sorted(f for f in src.glob("*") if f.suffix.lower() in (".jpg", ".jpeg", ".png", ".heic", ".webp")) if src.exists() else []
+    files = sorted(f for f in src.glob("*") if f.suffix.lower() in (".jpg", ".jpeg", ".png", ".heic", ".webp", ".cr2")) if src.exists() else []
     figs = []
     if files:
         from PIL import Image, ImageOps
         (docs / "photos").mkdir(exist_ok=True)
     for i, f in enumerate(files, 1):
-        im = ImageOps.exif_transpose(Image.open(f)).convert("RGB")   # fixes rotation, then drops all EXIF and GPS
+        if f.suffix.lower() == ".cr2":     # Canon RAW: develop it with the camera's own settings
+            import rawpy
+            with rawpy.imread(str(f)) as raw:
+                im = Image.fromarray(raw.postprocess(use_camera_wb=True))   # rawpy applies the camera rotation
+        else:
+            im = ImageOps.exif_transpose(Image.open(f)).convert("RGB")   # fixes rotation, then drops all EXIF and GPS
         im.thumbnail((1800, 1800))
         out = f"{i:03d}.jpg"
         im.save(docs / "photos" / out, "JPEG", quality=85, optimize=True)   # saved without exif
