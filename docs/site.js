@@ -149,15 +149,75 @@
   }
   function label() { b.textContent = on ? "EN" : "中文"; b.setAttribute("aria-label", on ? "Show this page in English" : "Translate this page to Mandarin"); }
   label();
-  if (on) { setCookie("/en/zh-CN"); load(); fixWords(); }
-  // Google turns "Basel problem" into the banking "Basel Accords" and leaves "Part (ii)" untranslated; correct both after it translates.
+  if (on) { setCookie("/en/zh-CN"); load(); }
+  // Google picks the wrong meaning for some words. These fixes were checked with ChatGPT and
+  // are applied after Google translates. [pattern, replacement, mathPagesOnly]
+  var RULES = [
+    [/巴塞尔协议/g, "巴塞尔"],
+    [/第\s*[(（]ii[)）]\s*部分/g, "第二部分"],
+    // Moral Saints
+    [/思绪过多/g, "过多的道德考量"],
+    [/一位父亲为儿子表演/g, "一位父亲为儿子做事"],
+    [/一个人应该拥有什么样的利益/g, "一个人拥有哪些兴趣爱好或追求是好的"],
+    [/额外义务概念/g, "超义务行为的概念"],
+    [/对道德理论进行客观评价/g, "让道德理论回归其应有的位置"],
+    // Basel problem and Gaussian integral
+    [/案件/g, "情形", true],
+    [/三角不等式/g, "三角函数不等式", true],
+    [/绑定/g, "估界", true],
+    [/添加/g, "相加", true],
+    [/不平等/g, "不等式", true],
+    [/其决定因素是/g, "其行列式为"],
+    [/我们最初的目标是评估/g, "我们最初的目标是计算"],
+    // Do Not Go Gentle
+    [/诗人(?=的父亲|向父亲|终于|随后|论证|面对|内心|的恳求)/g, "叙述者"],
+    [/第一段歌词/g, "第一处叠句"],
+    [/坟墓里的人/g, "庄重的人"],
+    [/曲式、韵律和节奏/g, "诗体、押韵格式与格律"],
+    [/怒吼吧[，,]\s*怒吼吧/g, "奋力抗争，奋力抗争"],
+    [/“愤怒”一词的重复/g, "“奋力抗争”这一表达的重复"],
+    [/“愤怒”之声/g, "“奋力抗争”的呼声"],
+    // Aphorisms: titles and phrases
+    [/道歉，译者/g, "《申辩篇》，译者"],
+    [/Enchiridion\s*(\d+)/g, "《手册》第$1节"],
+    [/无辜的预兆/g, "《纯真预言》"],
+    [/这个世界对我们来说太沉重了；迟到又匆忙[，,]\s*获取和消费/g, "我们与尘世纠缠太深；日复一日地忙于获取与消费"],
+    [/世界对我们来说太过沉重了/g, "《我们与尘世纠缠太深》"],
+    [/我找回来了/g, "我已将它归还了"],
+    [/第一幅图/g, "《第一颗无花果》"],
+    [/自力更生/g, "《论自助》"],
+    [/愚蠢的坚持是小人物的绊脚石/g, "愚蠢的一贯性是狭隘心灵的怪癖"],
+    [/在于我们甘愿做下属/g, "在于我们甘愿屈居人下"],
+    [/真正的男子汉/g, "真正的人"],
+    [/在舞台上昂首阔步，虚度光阴/g, "在舞台上昂首阔步，忧心忡忡地度过时光"],
+    [/当个荡桦树枝的人也不错/g, "做一个在桦树间荡来荡去的人也不错"],
+    [/越过障碍/g, "《越过沙洲》"],
+    [/偶像、箴言和箭矢的黄昏 8/g, "《偶像的黄昏》“箴言与箭矢”第8条"],
+    [/(《孙子兵法》第[一三])卷/g, "$1章"],
+    // About
+    [/^\s*本刊\s*$/g, "这本日志"]
+  ];
   function fixWords() {
-    var bad = /巴塞尔协议|第\s*[(（]ii[)）]\s*部分/g, busy = false;
-    function good(m) { return m.charAt(0) === "巴" ? "巴塞尔" : "第二部分"; }
+    var busy = false;
+    function apply(str, math) {
+      var out = str;
+      for (var k = 0; k < RULES.length; k++) {
+        if (RULES[k][2] && !math) continue;
+        out = out.replace(RULES[k][0], RULES[k][1]);
+      }
+      return out;
+    }
     function fix(n) {
-      var w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT), t;
-      while ((t = w.nextNode())) if (bad.test(t.nodeValue)) { bad.lastIndex = 0; t.nodeValue = t.nodeValue.replace(bad, good); } else bad.lastIndex = 0;
-      if (bad.test(document.title)) { bad.lastIndex = 0; document.title = document.title.replace(bad, good); } else bad.lastIndex = 0;
+      var math = !!document.querySelector(".katex, .math, .imath");
+      var w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT), t, v, nv;
+      while ((t = w.nextNode())) {
+        v = t.nodeValue;
+        if (!/[一-鿿]|Enchiridion/.test(v)) continue;
+        nv = (t.parentElement && t.parentElement.closest(".katex")) ? v : apply(v, math);
+        if (nv !== v) t.nodeValue = nv;
+      }
+      var tt = apply(document.title, math);
+      if (tt !== document.title) document.title = tt;
     }
     new MutationObserver(function () {
       if (busy) return; busy = true;
@@ -165,6 +225,7 @@
     }).observe(document.body, { childList: true, subtree: true, characterData: true });
     fix(document.body);
   }
+  if (on) fixWords();
   b.addEventListener("click", function () {
     on = !on;
     try { localStorage.setItem("lang", on ? "zh" : "en"); } catch (e) {}
