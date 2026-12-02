@@ -1,10 +1,10 @@
 ---
-title: Summary of Susan Wolf's "Moral Saints" (1982)
+title: Susan Wolf's "Moral Saints" (1982): An Overview
 date: 2026-12-01
 tags: Philosophy
 summary: Why a perfectly moral person would not be an ideal to aim for, and what that says about moral theories.
 ---
-## 1. The Claim
+## 1. The Main Argument
 
 Wolf defines a moral saint as a person whose every action is as morally good as possible. Her thesis is that this is not a model of personal well-being that a person has good reason to strive for. Wolf says plainly that she is glad neither she nor the people she cares about are moral saints. Many people accept this point easily outside moral philosophy. Inside it, the usual assumption is that one ought to be as morally good as possible, and that any limit on morality's hold on us only reflects human weakness.
 
