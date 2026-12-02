@@ -403,7 +403,7 @@ def main(private_preview=False):
     (docs / "about" / "index.html").write_text(layout(f"About | {SITE_NAME}", about, 1, "about"), encoding="utf-8")
     write_redirect(docs / "about.html", "about/")
     contact = ('<main class="home"><section class="intro"><h1 class="eyebrow">Contact</h1><div class="lede">'
-               '<p>If you have any questions, want to leave a comment, or would like to publish an article here yourself, feel free to shoot an email.</p>'
+               '<p>If you have any questions, want to leave a comment, or would like to publish an article yourself, feel free to shoot an email.</p>'
                '<p><a href="mailto:ysyyrps4@gmail.com">ysyyrps4@gmail.com</a></p></div></section></main>')
     (docs / "contact").mkdir(exist_ok=True)
     (docs / "contact" / "index.html").write_text(layout(f"Contact | {SITE_NAME}", contact, 1, "contact"), encoding="utf-8")
