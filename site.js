@@ -149,7 +149,21 @@
   }
   function label() { b.textContent = on ? "EN" : "中文"; b.setAttribute("aria-label", on ? "Show this page in English" : "Translate this page to Mandarin"); }
   label();
-  if (on) { setCookie("/en/zh-CN"); load(); }
+  if (on) { setCookie("/en/zh-CN"); load(); fixWords(); }
+  // Google turns "Basel problem" into the banking "Basel Accords"; correct that after it translates.
+  function fixWords() {
+    var bad = /巴塞尔协议/g, good = "巴塞尔", busy = false;
+    function fix(n) {
+      var w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT), t;
+      while ((t = w.nextNode())) if (bad.test(t.nodeValue)) { bad.lastIndex = 0; t.nodeValue = t.nodeValue.replace(bad, good); } else bad.lastIndex = 0;
+      if (bad.test(document.title)) { bad.lastIndex = 0; document.title = document.title.replace(bad, good); } else bad.lastIndex = 0;
+    }
+    new MutationObserver(function () {
+      if (busy) return; busy = true;
+      setTimeout(function () { fix(document.body); busy = false; }, 150);
+    }).observe(document.body, { childList: true, subtree: true, characterData: true });
+    fix(document.body);
+  }
   b.addEventListener("click", function () {
     on = !on;
     try { localStorage.setItem("lang", on ? "zh" : "en"); } catch (e) {}
