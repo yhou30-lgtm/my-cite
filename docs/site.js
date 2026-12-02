@@ -233,3 +233,31 @@
     location.reload();
   });
 })();
+
+/* photography lightbox */
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll(".gallery a"));
+  if (!links.length) return;
+  var lb = document.createElement("div"); lb.id = "lb"; lb.hidden = true; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-label", "Photo viewer");
+  lb.innerHTML = '<button class="x" aria-label="Close" translate="no">&times;</button><button class="pv" aria-label="Previous photo" translate="no">&lsaquo;</button><img alt=""><p></p><button class="nx" aria-label="Next photo" translate="no">&rsaquo;</button>';
+  document.body.appendChild(lb);
+  var img = lb.querySelector("img"), cap = lb.querySelector("p"), i = 0;
+  function show(n) {
+    i = (n + links.length) % links.length;
+    img.src = links[i].getAttribute("href"); img.alt = links[i].querySelector("img").alt;
+    cap.textContent = links[i].getAttribute("data-cap") || "";
+  }
+  function open(n) { show(n); lb.hidden = false; document.body.style.overflow = "hidden"; }
+  function close() { lb.hidden = true; img.removeAttribute("src"); document.body.style.overflow = ""; }
+  links.forEach(function (a, n) { a.addEventListener("click", function (e) { e.preventDefault(); open(n); }); });
+  lb.querySelector(".x").onclick = close;
+  lb.querySelector(".pv").onclick = function () { show(i - 1); };
+  lb.querySelector(".nx").onclick = function () { show(i + 1); };
+  lb.addEventListener("click", function (e) { if (e.target === lb) close(); });
+  document.addEventListener("keydown", function (e) {
+    if (lb.hidden) return;
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowLeft") show(i - 1);
+    else if (e.key === "ArrowRight") show(i + 1);
+  });
+})();

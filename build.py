@@ -197,7 +197,7 @@ def layout(title, body, depth=0, active="", progress=False, math=False):
 </head><body>
 {bar}
 <header class="top"><a class="logo" translate="no" href="{up or './'}" aria-label="{html.escape(SITE_NAME)}, home">{html.escape(SITE_NAME.lower())}<span>.</span></a>
-<nav>{nav("", "Articles", "home")}{nav("aphorisms/", "Aphorisms", "aphorisms")}{nav("about/", "About", "about")}{nav("contact/", "Contact", "contact")}
+<nav>{nav("", "Articles", "home")}{nav("aphorisms/", "Aphorisms", "aphorisms")}{nav("photography/", "Photography", "photography")}{nav("about/", "About", "about")}{nav("contact/", "Contact", "contact")}
 <button id="lang" aria-label="Translate this page to Mandarin" translate="no">中文</button>
 <button id="theme" translate="no" aria-label="Switch light or dark theme">Dark</button></nav></header>
 <div id="google_translate_element" hidden></div>
@@ -227,6 +227,39 @@ def visibility(meta, path):
 
 def images_in(text):
     return set(re.findall(r"images/([^\s)\"']+)", text))
+
+
+def build_photos(docs):
+    """Photos from originals/photos/ (never published) become resized, metadata-free copies in docs/photos/.
+    Captions: photos.txt, one line per photo as `file name | caption`. Unlisted photos still appear, without a caption."""
+    src = ROOT / "originals" / "photos"
+    caps = {}
+    cf = ROOT / "photos.txt"
+    if cf.exists():
+        for line in cf.read_text(encoding="utf-8").splitlines():
+            if line.strip() and not line.lstrip().startswith("#"):
+                name, _, cap = line.partition("|")
+                caps[name.strip()] = cap.strip()
+    files = sorted(f for f in src.glob("*") if f.suffix.lower() in (".jpg", ".jpeg", ".png", ".heic", ".webp")) if src.exists() else []
+    figs = []
+    if files:
+        from PIL import Image, ImageOps
+        (docs / "photos").mkdir(exist_ok=True)
+    for i, f in enumerate(files, 1):
+        im = ImageOps.exif_transpose(Image.open(f)).convert("RGB")   # fixes rotation, then drops all EXIF and GPS
+        im.thumbnail((1800, 1800))
+        out = f"{i:03d}.jpg"
+        im.save(docs / "photos" / out, "JPEG", quality=85, optimize=True)   # saved without exif
+        cap = caps.get(f.name, "")
+        c = f"<figcaption>{html.escape(cap)}</figcaption>" if cap else ""
+        figs.append(f'<figure><a href="../photos/{out}" data-cap="{html.escape(cap, quote=True)}">'
+                    f'<img src="../photos/{out}" width="{im.width}" height="{im.height}" loading="lazy" alt="{html.escape(cap or "Photograph by Jack")}"></a>{c}</figure>')
+    inner = f'<div class="gallery">{"".join(figs)}</div>' if figs else '<p class="empty-note">Photos are coming soon.</p>'
+    page = ('<main class="home"><section class="intro"><h1 class="eyebrow">Photography</h1><div class="lede">'
+            f'<p>Photographs I have taken.</p></div></section>{inner}</main>')
+    (docs / "photography").mkdir(exist_ok=True)
+    (docs / "photography" / "index.html").write_text(layout(f"Photography | {SITE_NAME}", page, 1, "photography"), encoding="utf-8")
+    return len(figs)
 
 
 def main(private_preview=False):
@@ -407,7 +440,8 @@ def main(private_preview=False):
                '<a href="mailto:ysyyrps4@gmail.com">ysyyrps4@gmail.com</a></p></div></section></main>')
     (docs / "contact").mkdir(exist_ok=True)
     (docs / "contact" / "index.html").write_text(layout(f"Contact | {SITE_NAME}", contact, 1, "contact"), encoding="utf-8")
-    print(f"Built {len(posts)} article(s) into {docs}")
+    nph = build_photos(docs)
+    print(f"Built {len(posts)} article(s) and {nph} photo(s) into {docs}")
     if skipped:
         print("Left out (private): " + ", ".join(skipped))
         # The Markdown source and images are in the repo folder too. Warn if git would still publish them.
