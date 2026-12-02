@@ -150,9 +150,10 @@
   function label() { b.textContent = on ? "EN" : "中文"; b.setAttribute("aria-label", on ? "Show this page in English" : "Translate this page to Mandarin"); }
   label();
   if (on) { setCookie("/en/zh-CN"); load(); fixWords(); }
-  // Google turns "Basel problem" into the banking "Basel Accords"; correct that after it translates.
+  // Google turns "Basel problem" into the banking "Basel Accords" and leaves "Part (ii)" untranslated; correct both after it translates.
   function fixWords() {
-    var bad = /巴塞尔协议/g, good = "巴塞尔", busy = false;
+    var bad = /巴塞尔协议|第\s*[(（]ii[)）]\s*部分/g, busy = false;
+    function good(m) { return m.charAt(0) === "巴" ? "巴塞尔" : "第二部分"; }
     function fix(n) {
       var w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT), t;
       while ((t = w.nextNode())) if (bad.test(t.nodeValue)) { bad.lastIndex = 0; t.nodeValue = t.nodeValue.replace(bad, good); } else bad.lastIndex = 0;
