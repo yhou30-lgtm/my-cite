@@ -12,6 +12,7 @@ SITE_NAME = "Jack"                 # change to your full name
 HEADLINE = "A collection of thoughts, ideas, and discoveries."
 SUBLINE = "Mathematics, Economics, Literature and Philosophy"
 EYEBROW = "Articles and aphorisms"
+BUTTONDOWN = "Jackkk0709"                    # your Buttondown username (buttondown.com/<username>). Empty = no subscribe box is built.
 GOATCOUNTER = "yhou30"                   # your GoatCounter site code, e.g. "jack" for jack.goatcounter.com. Empty = no counting.
 
 
@@ -229,6 +230,19 @@ def images_in(text):
     return set(re.findall(r"images/([^\s)\"']+)", text))
 
 
+def subscribe_box():
+    """Email sign-up form. Buttondown stores the addresses, sends the confirmation and unsubscribe links."""
+    if not BUTTONDOWN:
+        return ""
+    return (f'<section class="subscribe"><h2 class="mono">Subscribe</h2>'
+            f'<p class="sub-line">Get an email when a new article is published.</p>'
+            f'<form action="https://buttondown.com/api/emails/embed-subscribe/{html.escape(BUTTONDOWN)}" method="post" target="_blank">'
+            f'<input type="email" name="email" placeholder="Your email address" aria-label="Your email address" required autocomplete="email" translate="no">'
+            f'<button type="submit">Subscribe</button></form>'
+            f'<p class="sub-note mono">You will get a confirmation email first. Unsubscribe at any time. '
+            f'Addresses are stored by Buttondown and used only for this site.</p></section>')
+
+
 def build_photos(docs):
     """Photos from originals/photos/ (never published) become resized, metadata-free copies in docs/photos/.
     Captions: photos.txt, one line per photo as `file name | caption`. Unlisted photos still appear, without a caption."""
@@ -351,7 +365,7 @@ def main(private_preview=False):
             rel = f'<section class="rel"><h2 class="mono">Keep reading</h2>{items}</section>'
         (docs / "posts" / pg["slug"]).mkdir(parents=True, exist_ok=True)
         (docs / "posts" / pg["slug"] / "index.html").write_text(
-            layout(f"{pg['title']} | {SITE_NAME}", pg["art"].replace("<!--RELATED-->", rel), 2,
+            layout(f"{pg['title']} | {SITE_NAME}", pg["art"].replace("<!--RELATED-->", subscribe_box() + rel), 2,
                    progress=True, math=pg["math"]), encoding="utf-8")
         write_redirect(docs / "posts" / f"{pg['slug']}.html", pg["slug"] + "/")
 
@@ -376,7 +390,7 @@ def main(private_preview=False):
 <section class="listing"><div class="tools"><input id="q" type="search" placeholder="Search articles" aria-label="Search articles"></div>
 <div class="chips">{chips}</div>
 <div class="list" id="grid">{items}</div>
-<p class="none" id="none" role="status" hidden></p></section></main>"""
+<p class="none" id="none" role="status" hidden></p></section>{subscribe_box()}</main>"""
     (docs / "index.html").write_text(layout(SITE_NAME, home, 0, "home"), encoding="utf-8")
 
     def curly(t):
