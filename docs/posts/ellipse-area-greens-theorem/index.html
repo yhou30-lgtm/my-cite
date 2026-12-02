@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-gc="yhou30"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Area of an Ellipse from Green&#x27;s Theorem | Jack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../style.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head><body>
+<div id="progress"></div>
+<header class="top"><a class="logo" translate="no" href="../../" aria-label="Jack, home">jack<span>.</span></a>
+<nav><a href="../../">Articles</a><a href="../../aphorisms/">Aphorisms</a><a href="../../photography/">Photography</a><a href="../../about/">About</a><a href="../../contact/">Contact</a>
+<button id="lang" aria-label="Translate this page to Mandarin" translate="no">中文</button>
+<button id="theme" translate="no" aria-label="Switch light or dark theme">Dark</button></nav></header>
+<div id="google_translate_element" hidden></div>
+<div class="post-wrap has-toc">
+<article class="post">
+<div class="tag">Mathematics</div>
+<h1>The Area of an Ellipse from Green&#x27;s Theorem</h1>
+<div class="meta">2 Dec 2026 · 3 min read<span class="views" data-views="PAGE" hidden> · <b></b> views</span></div>
+<details class="toc toc-inline"><summary>On this page</summary><div class="grp"><a class="l2" href="#1-green-s-theorem">1. Green's Theorem</a><div class="subs"></div></div><div class="grp"><a class="l2" href="#2-choosing-p-and-q-so-that-the-right-side-is-an-area">2. Choosing P and Q so that the right side is an area</a><div class="subs"></div></div><div class="grp"><a class="l2" href="#3-parametrizing-the-ellipse">3. Parametrizing the ellipse</a><div class="subs"></div></div><div class="grp"><a class="l2" href="#4-computing-the-integral">4. Computing the integral</a><div class="subs"></div></div><div class="grp"><a class="l2" href="#5-checking-the-answer">5. Checking the answer</a><div class="subs"></div></div><div class="grp"><a class="l2" href="#6-summary">6. Summary</a><div class="subs"></div></div><div class="grp"><a class="l2" href="#7-extension">7. Extension</a><div class="subs"></div></div></details>
+<div class="body"><p>The area of a circle with radius <span class="imath" translate="no">r</span> is <span class="imath" translate="no">\pi r^{2}</span>. An ellipse is a stretched circle, and its area is:</p>
+<div class="math" translate="no">A = \pi a b</div>
+<p>where <span class="imath" translate="no">a</span> and <span class="imath" translate="no">b</span> are the lengths of the semi-axes. Green's Theorem lets us derive this formula using only a line integral around the edge of the ellipse.</p>
+<h2 id="1-green-s-theorem">1. Green's Theorem</h2>
+<p>Let <span class="imath" translate="no">C</span> be a simple closed curve in the plane that is traced once, counterclockwise, and let <span class="imath" translate="no">D</span> be the region it encloses. If <span class="imath" translate="no">P(x, y)</span> and <span class="imath" translate="no">Q(x, y)</span> have continuous partial derivatives on <span class="imath" translate="no">D</span>, then:</p>
+<div class="math" translate="no">\oint_{C} P\,dx + Q\,dy = \iint_{D} \left( \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} \right) dA</div>
+<p>The left side adds up a quantity along the boundary. The right side adds up a related quantity over the whole region inside. The theorem says the two are equal.</p>
+<h2 id="2-choosing-p-and-q-so-that-the-right-side-is-an-area">2. Choosing P and Q so that the right side is an area</h2>
+<p>The area of <span class="imath" translate="no">D</span> is the double integral of the constant function <span class="imath" translate="no">1</span>:</p>
+<div class="math" translate="no">A = \iint_{D} 1\, dA</div>
+<p>So we want to choose <span class="imath" translate="no">P</span> and <span class="imath" translate="no">Q</span> so that:</p>
+<div class="math" translate="no">\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} = 1</div>
+<p>Many choices work. A symmetric one is:</p>
+<div class="math" translate="no">P = -\frac{y}{2}, \qquad Q = \frac{x}{2}</div>
+<p>Check:</p>
+<div class="math" translate="no">\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} = \frac{1}{2} - \left(-\frac{1}{2}\right) = 1</div>
+<p>Putting these into Green's Theorem gives a formula for area that uses only the boundary:</p>
+<div class="math" translate="no">A = \frac{1}{2} \oint_{C} \left( x\,dy - y\,dx \right)</div>
+<h2 id="3-parametrizing-the-ellipse">3. Parametrizing the ellipse</h2>
+<p>Take the ellipse with its center at the origin:</p>
+<div class="math" translate="no">\frac{x^{2}}{a^{2}} + \frac{y^{2}}{b^{2}} = 1</div>
+<p>We can trace it with:</p>
+<div class="math" translate="no">x = a\cos t, \qquad y = b\sin t, \qquad 0 \le t \le 2\pi</div>
+<p>This satisfies the equation, because <span class="imath" translate="no">\cos^{2} t + \sin^{2} t = 1</span>. As <span class="imath" translate="no">t</span> increases from <span class="imath" translate="no">0</span> to <span class="imath" translate="no">2\pi</span>, the point starts at <span class="imath" translate="no">(a, 0)</span> and moves counterclockwise once around the ellipse, which is the direction Green's Theorem requires.</p>
+<p>The differentials are:</p>
+<div class="math" translate="no">dx = -a\sin t\, dt, \qquad dy = b\cos t\, dt</div>
+<h2 id="4-computing-the-integral">4. Computing the integral</h2>
+<p>First, the expression inside the integral:</p>
+<div class="math" translate="no">x\,dy - y\,dx = (a\cos t)(b\cos t)\,dt - (b\sin t)(-a\sin t)\,dt</div>
+<div class="math" translate="no">= ab\left(\cos^{2} t + \sin^{2} t\right) dt = ab\, dt</div>
+<p>The area is then:</p>
+<div class="math" translate="no">A = \frac{1}{2} \int_{0}^{2\pi} ab\, dt = \frac{1}{2}\, ab\,(2\pi)</div>
+<div class="math key" translate="no">A = \pi a b</div>
+<h2 id="5-checking-the-answer">5. Checking the answer</h2>
+<p>If <span class="imath" translate="no">a = b = r</span>, the ellipse becomes a circle of radius <span class="imath" translate="no">r</span>, and the formula gives <span class="imath" translate="no">\pi r^{2}</span>. This matches the area of a circle, so the result passes this check.</p>
+<p>The orientation matters. If we traced the ellipse clockwise instead, the line integral would change sign and we would get <span class="imath" translate="no">-\pi a b</span>. Green's Theorem requires the counterclockwise direction, and that is why the parametrization had to be checked.</p>
+<h2 id="6-summary">6. Summary</h2>
+<p>The calculation has three steps:</p>
+<p><strong>(1) Choose <span class="imath" translate="no">P</span> and <span class="imath" translate="no">Q</span></strong> so that <span class="imath" translate="no">\partial Q / \partial x - \partial P / \partial y = 1</span>, which turns the double integral into the area.</p>
+<p><strong>(2) Parametrize the boundary</strong> with <span class="imath" translate="no">x = a\cos t</span> and <span class="imath" translate="no">y = b\sin t</span>, going counterclockwise.</p>
+<p><strong>(3) Evaluate one ordinary integral.</strong> The expression <span class="imath" translate="no">x\,dy - y\,dx</span> simplifies to the constant <span class="imath" translate="no">ab\,dt</span>, so the integral is easy.</p>
+<h2 id="7-extension">7. Extension</h2>
+<p>Other choices of <span class="imath" translate="no">P</span> and <span class="imath" translate="no">Q</span> also work. For example, <span class="imath" translate="no">P = 0</span> and <span class="imath" translate="no">Q = x</span> also give <span class="imath" translate="no">\partial Q / \partial x - \partial P / \partial y = 1</span>, so:</p>
+<div class="math" translate="no">A = \oint_{C} x\,dy</div>
+<p>For the ellipse:</p>
+<div class="math" translate="no">\oint_{C} x\,dy = \int_{0}^{2\pi} (a\cos t)(b\cos t)\,dt = ab \int_{0}^{2\pi} \cos^{2} t\, dt = ab\,\pi</div>
+<p>since <span class="imath" translate="no">\int_{0}^{2\pi} \cos^{2} t\, dt = \pi</span>. This is the same answer, <span class="imath" translate="no">\pi a b</span>, from a different choice. Using <span class="imath" translate="no">P = -y</span> and <span class="imath" translate="no">Q = 0</span> gives <span class="imath" translate="no">A = -\oint_{C} y\,dx</span>, which also leads to <span class="imath" translate="no">\pi a b</span>.</p></div>
+<section class="rel"><h2 class="mono">Keep reading</h2><a class="rel-item" href="../basel-problem-step-iii/"><span class="mono">Mathematics</span><b>From Complex Numbers to π²/6: The Basel Problem in STEP III</b><span class="mono">7 min read · 30 Nov 2026</span></a><a class="rel-item" href="../gaussian-integral/"><span class="mono">Mathematics</span><b>The Gaussian Integral: A Beautiful Application of Double Integrals and Polar Coordinates</b><span class="mono">4 min read · 19 Nov 2026</span></a></section>
+<p class="back"><a href="../../">&larr; All articles</a><a class="totop" href="#">&uarr; Back to top</a></p>
+</article><aside class="toc"><div class="toc-h">On this page</div><div class="grp"><a class="l2" href="#1-green-s-theorem">1. Green's Theorem</a><div class="subs"></div></div><div class="grp"><a class="l2" href="#2-choosing-p-and-q-so-that-the-right-side-is-an-area">2. Choosing P and Q so that the right side is an area</a><div class="subs"></div></div><div class="grp"><a class="l2" href="#3-parametrizing-the-ellipse">3. Parametrizing the ellipse</a><div class="subs"></div></div><div class="grp"><a class="l2" href="#4-computing-the-integral">4. Computing the integral</a><div class="subs"></div></div><div class="grp"><a class="l2" href="#5-checking-the-answer">5. Checking the answer</a><div class="subs"></div></div><div class="grp"><a class="l2" href="#6-summary">6. Summary</a><div class="subs"></div></div><div class="grp"><a class="l2" href="#7-extension">7. Extension</a><div class="subs"></div></div></aside></div>
+<footer>&copy; Jack<span class="views" data-views="TOTAL" hidden> &middot; <b></b> views</span></footer>
+<script data-goatcounter="https://yhou30.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../../vendor/katex/katex.min.js"></script>
+<script src="../../site.js"></script>
+</body></html>
