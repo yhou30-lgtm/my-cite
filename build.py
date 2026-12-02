@@ -239,7 +239,7 @@ def subscribe_box():
             f'<form action="https://buttondown.com/api/emails/embed-subscribe/{html.escape(BUTTONDOWN)}" method="post" target="_blank">'
             f'<input type="email" name="email" placeholder="Your email address" aria-label="Your email address" required autocomplete="email" translate="no">'
             f'<button type="submit">Subscribe</button></form>'
-            f'<p class="sub-note mono">You will get a confirmation email first. Unsubscribe at any time. '
+            f'<p class="sub-note mono">You will get a confirmation email first. If it does not arrive, check your junk folder. Unsubscribe at any time. '
             f'Addresses are stored by Buttondown and used only for this site.</p></section>')
 
 
