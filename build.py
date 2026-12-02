@@ -197,7 +197,7 @@ def layout(title, body, depth=0, active="", progress=False, math=False):
 </head><body>
 {bar}
 <header class="top"><a class="logo" translate="no" href="{up or './'}" aria-label="{html.escape(SITE_NAME)}, home">{html.escape(SITE_NAME.lower())}<span>.</span></a>
-<nav>{nav("", "Articles", "home")}{nav("aphorisms/", "Aphorisms", "aphorisms")}{nav("about/", "About", "about")}
+<nav>{nav("", "Articles", "home")}{nav("aphorisms/", "Aphorisms", "aphorisms")}{nav("about/", "About", "about")}{nav("contact/", "Contact", "contact")}
 <button id="lang" aria-label="Translate this page to Mandarin" translate="no">中文</button>
 <button id="theme" translate="no" aria-label="Switch light or dark theme">Dark</button></nav></header>
 <div id="google_translate_element" hidden></div>
@@ -402,6 +402,11 @@ def main(private_preview=False):
     (docs / "about").mkdir(exist_ok=True)
     (docs / "about" / "index.html").write_text(layout(f"About | {SITE_NAME}", about, 1, "about"), encoding="utf-8")
     write_redirect(docs / "about.html", "about/")
+    contact = ('<main class="home"><section class="intro"><h1 class="eyebrow">Contact</h1><div class="lede">'
+               '<p>If you have any questions, want to leave a comment, or would like to publish an article here yourself, feel free to shoot an email.</p>'
+               '<p><a href="mailto:ysyyrps4@gmail.com">ysyyrps4@gmail.com</a></p></div></section></main>')
+    (docs / "contact").mkdir(exist_ok=True)
+    (docs / "contact" / "index.html").write_text(layout(f"Contact | {SITE_NAME}", contact, 1, "contact"), encoding="utf-8")
     print(f"Built {len(posts)} article(s) into {docs}")
     if skipped:
         print("Left out (private): " + ", ".join(skipped))
