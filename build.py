@@ -25,7 +25,7 @@ def inline(t):
     out = []
     for part in re.split(r"(`[^`]+`)", t):
         if len(part) > 2 and part.startswith("`") and part.endswith("`"):
-            out.append("<code>" + html.escape(part[1:-1], quote=False) + "</code>")
+            out.append("<code translate=\"no\">" + html.escape(part[1:-1], quote=False) + "</code>")
         else:
             out.append(_inline(part))
     return "".join(out)
@@ -34,7 +34,7 @@ def inline(t):
 def _inline(t):
     maths = []
     def _stash(m):
-        maths.append('<span class="imath">' + html.escape(m.group(1), quote=False) + '</span>')
+        maths.append('<span class="imath" translate="no">' + html.escape(m.group(1), quote=False) + '</span>')
         return "@@M%d@@" % (len(maths) - 1)
     t = re.sub(r"\$([^$\n]+?)\$", _stash, t)
     t = html.escape(t, quote=False)
@@ -65,7 +65,7 @@ def md(text, poem=False):
 
     def emit_math(tex, opts):
         key = " key" if "key" in (opts or "").split() else ""
-        out.append(f'<div class="math{key}">{html.escape(tex.strip(), quote=False)}</div>')
+        out.append(f'<div class="math{key}" translate="no">{html.escape(tex.strip(), quote=False)}</div>')
 
     mathbuf = codebuf = None
     for line in text.splitlines():
@@ -73,7 +73,7 @@ def md(text, poem=False):
         # Code block: a line starting with three backticks, the code, then three backticks.
         if codebuf is not None:
             if s.startswith("```"):
-                out.append("<pre><code>" + html.escape("\n".join(codebuf), quote=False) + "</code></pre>")
+                out.append("<pre translate=\"no\"><code>" + html.escape("\n".join(codebuf), quote=False) + "</code></pre>")
                 codebuf = None
             else:
                 codebuf.append(line)
@@ -196,9 +196,11 @@ def layout(title, body, depth=0, active="", progress=False, math=False):
 <script>try{{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 </head><body>
 {bar}
-<header class="top"><a class="logo" href="{up or './'}" aria-label="{html.escape(SITE_NAME)}, home">{html.escape(SITE_NAME.lower())}<span>.</span></a>
+<header class="top"><a class="logo" translate="no" href="{up or './'}" aria-label="{html.escape(SITE_NAME)}, home">{html.escape(SITE_NAME.lower())}<span>.</span></a>
 <nav>{nav("", "Articles", "home")}{nav("aphorisms/", "Aphorisms", "aphorisms")}{nav("about/", "About", "about")}
-<button id="theme" aria-label="Switch light or dark theme">Dark</button></nav></header>
+<button id="lang" aria-label="Translate this page to Mandarin" translate="no">中文</button>
+<button id="theme" translate="no" aria-label="Switch light or dark theme">Dark</button></nav></header>
+<div id="google_translate_element" hidden></div>
 {body}
 <footer>&copy; {html.escape(SITE_NAME)}{total}</footer>
 {gc_script}{katex_js}<script src="{up}site.js"></script>

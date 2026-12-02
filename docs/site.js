@@ -124,3 +124,36 @@
     }
   }
 })();
+
+/* Mandarin translation with Google Translate. The script loads only after the visitor clicks the button. */
+(function () {
+  var b = document.getElementById("lang"); if (!b) return;
+  var on = false; try { on = localStorage.getItem("lang") === "zh"; } catch (e) {}
+  function setCookie(v) {
+    var c = "googtrans=" + v + "; path=/";
+    document.cookie = c;
+    if (location.hostname.indexOf(".") > -1) document.cookie = c + "; domain=" + location.hostname;
+  }
+  function clearCookie() {
+    var past = "googtrans=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+    document.cookie = past;
+    document.cookie = past + "; domain=" + location.hostname;
+  }
+  function load() {
+    window.gtInit = function () {
+      new google.translate.TranslateElement({ pageLanguage: "en", includedLanguages: "zh-CN", autoDisplay: false }, "google_translate_element");
+    };
+    var s = document.createElement("script");
+    s.src = "https://translate.google.com/translate_a/element.js?cb=gtInit";
+    s.async = true; document.head.appendChild(s);
+  }
+  function label() { b.textContent = on ? "EN" : "中文"; b.setAttribute("aria-label", on ? "Show this page in English" : "Translate this page to Mandarin"); }
+  label();
+  if (on) { setCookie("/en/zh-CN"); load(); }
+  b.addEventListener("click", function () {
+    on = !on;
+    try { localStorage.setItem("lang", on ? "zh" : "en"); } catch (e) {}
+    if (on) { setCookie("/en/zh-CN"); } else { clearCookie(); }
+    location.reload();
+  });
+})();

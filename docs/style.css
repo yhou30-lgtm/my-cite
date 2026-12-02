@@ -24,8 +24,8 @@ nav{display:flex;gap:28px;align-items:baseline;font-size:15px}
 nav a{color:var(--soft);text-decoration:none;padding-bottom:3px;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
 nav a:hover{color:var(--fg)}
 nav a.on{color:var(--fg);border-bottom-color:var(--accent)}
-#theme{font:500 12px/1 var(--mono);background:transparent;color:var(--soft);border:1px solid var(--line);border-radius:2px;padding:6px 9px;cursor:pointer;transition:color .2s,border-color .2s}
-#theme:hover{color:var(--fg);border-color:var(--accent)}
+#lang,#theme{font:500 12px/1 var(--mono);background:transparent;color:var(--soft);border:1px solid var(--line);border-radius:2px;padding:6px 9px;cursor:pointer;transition:color .2s,border-color .2s}
+#lang:hover,#theme:hover{color:var(--fg);border-color:var(--accent)}
 
 /* page heads */
 .intro{padding:72px 0 56px}
@@ -177,3 +177,9 @@ footer{color:var(--mute);font:400 12.5px/1.5 var(--mono);padding-top:30px;paddin
 @media(max-width:400px){.top{flex-wrap:wrap;gap:10px 16px}nav{gap:14px;flex-wrap:wrap}}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Google Translate: hide its banner and keep the page layout */
+.skiptranslate iframe,.goog-te-banner-frame{display:none!important}
+body{top:0!important}
+#goog-gt-tt,.goog-tooltip{display:none!important}
+.goog-text-highlight{background:none!important;box-shadow:none!important}
