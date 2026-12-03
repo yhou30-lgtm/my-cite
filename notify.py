@@ -1,8 +1,10 @@
-"""Create a Buttondown DRAFT announcing one article. Nothing is sent to subscribers.
+"""Announce one article to subscribers through Buttondown.
 
-    python notify.py ellipse-area-greens-theorem
+    python notify.py <article>            creates a DRAFT only (nothing is sent)
+    python notify.py <article> --send     queues it to send to all confirmed subscribers now
 
-You review the draft in the Buttondown dashboard and press Send there.
+Each article is announced once: sent articles are recorded in notified.txt and refused a second time.
+Private articles are always refused.
 The API key comes from the BUTTONDOWN_API_KEY environment variable or from a file named
 .buttondown_key next to this script (the file is gitignored; never commit a key).
 """
@@ -24,9 +26,15 @@ def front_matter(path):
 
 
 def main():
-    if len(sys.argv) != 2:
-        sys.exit("Usage: python notify.py <article-file-name-without-.md>")
-    slug = sys.argv[1]
+    args = [a for a in sys.argv[1:] if a != "--send"]
+    send = "--send" in sys.argv[1:]
+    if len(args) != 1:
+        sys.exit("Usage: python notify.py <article-file-name-without-.md> [--send]")
+    slug = args[0]
+    ledger = ROOT / "notified.txt"
+    done = set(ledger.read_text(encoding="utf-8").split()) if ledger.exists() else set()
+    if send and slug in done:
+        sys.exit(f"{slug} was already announced (listed in notified.txt). Not sending again.")
     path = ROOT / "posts" / f"{slug}.md"
     if not path.exists():
         sys.exit(f"No article at {path}")
@@ -42,7 +50,7 @@ def main():
     body = f"{meta.get('summary', '')}\n\n[Read the article]({link})\n"
     req = urllib.request.Request(
         "https://api.buttondown.com/v1/emails",
-        data=json.dumps({"subject": title, "body": body, "status": "draft"}).encode(),
+        data=json.dumps({"subject": title, "body": body, "status": "about_to_send" if send else "draft"}).encode(),
         headers={"Authorization": f"Token {key}", "Content-Type": "application/json",
                  "X-Buttondown-Live-Dangerously": "true"})
     try:
@@ -50,7 +58,12 @@ def main():
             data = json.load(r)
     except urllib.error.HTTPError as e:
         sys.exit(f"Buttondown refused the request ({e.code}): {e.read().decode()[:400]}")
-    print(f"Draft created: {data.get('subject')} (status: {data.get('status')}). Review and send it in the Buttondown dashboard.")
+    if send:
+        with open(ledger, "a", encoding="utf-8") as f:
+            f.write(slug + "\n")
+        print(f"Queued to send: {data.get('subject')} (status: {data.get('status')}). Buttondown sends it within a few minutes.")
+    else:
+        print(f"Draft created: {data.get('subject')} (status: {data.get('status')}). Review and send it in the Buttondown dashboard.")
 
 
 if __name__ == "__main__":
