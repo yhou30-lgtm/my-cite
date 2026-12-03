@@ -213,9 +213,3 @@ body{top:0!important}
 
 /* about page video */
 video.tour{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--tint);border:1px solid var(--line);border-radius:2px}
-
-/* home: video to the right of the headline */
-.intro.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:0 48px;align-items:center}
-.intro.split .hero{font-size:clamp(38px,5.2vw,64px)}
-.intro.split video.tour{width:100%}
-@media(max-width:860px){.intro.split{grid-template-columns:1fr;gap:30px}}

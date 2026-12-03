@@ -387,16 +387,9 @@ def main(private_preview=False):
             f'<div class="ir mono">{x["mins"]} min read</div></a>')
     if not items:
         items = '<p class="empty">No articles yet.</p>'
-    if (ROOT / "media" / "brag.mp4").exists():
-        intro_open = '<section class="intro split"><div>'
-        intro_close = ('</div><video class="tour" controls preload="metadata" playsinline poster="media/brag.jpg" '
-                       'aria-label="A 31 second video tour of this site: articles, dark mode, Mandarin translation, aphorisms, photography and subscribing">'
-                       '<source src="media/brag.mp4" type="video/mp4"></video></section>')
-    else:
-        intro_open, intro_close = '<section class="intro">', '</section>'
     home = f"""<main class="home">
-{intro_open}<p class="eyebrow">{html.escape(EYEBROW)}</p>
-<h1 class="hero">{HEADLINE}</h1><p class="sub">{html.escape(SUBLINE)}</p>{intro_close}
+<section class="intro"><p class="eyebrow">{html.escape(EYEBROW)}</p>
+<h1 class="hero">{HEADLINE}</h1><p class="sub">{html.escape(SUBLINE)}</p></section>
 <section class="listing"><div class="tools"><input id="q" type="search" placeholder="Search articles" aria-label="Search articles"></div>
 <div class="chips">{chips}</div>
 <div class="list" id="grid">{items}</div>
