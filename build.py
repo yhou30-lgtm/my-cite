@@ -300,6 +300,9 @@ def main(private_preview=False):
     if (ROOT / "vendor").exists():
         shutil.copytree(ROOT / "vendor", docs / "vendor")
 
+    if (ROOT / "media").exists():
+        shutil.copytree(ROOT / "media", docs / "media")
+
     if (ROOT / "images").exists():
         hide = set() if private_preview else priv_imgs - pub_imgs
         shutil.copytree(ROOT / "images", docs / "images",
