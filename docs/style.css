@@ -210,3 +210,6 @@ body{top:0!important}
 .subscribe button:hover{background:var(--tint)}
 .sub-note{margin:12px 0 0;color:var(--mute);font-size:12px;line-height:1.5;max-width:46em}
 .home .subscribe{margin-bottom:56px}
+
+/* about page video */
+video.tour{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--tint);border:1px solid var(--line);border-radius:2px}

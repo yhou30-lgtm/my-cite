@@ -452,8 +452,12 @@ def main(private_preview=False):
     secs = "".join(
         f'<section class="asec"><h2 class="mono">{html.escape(chunks[i].strip())}</h2>'
         f'<div class="prose">{md(chunks[i + 1])[0]}</div></section>' for i in range(1, len(chunks) - 1, 2))
+    tour = ('<section class="asec"><h2 class="mono">A short tour</h2><div class="prose">'
+            '<video class="tour" controls preload="metadata" playsinline poster="../media/brag.jpg" '
+            'aria-label="A 31 second video tour of this site: articles, dark mode, Mandarin translation, aphorisms, photography and subscribing">'
+            '<source src="../media/brag.mp4" type="video/mp4"></video></div></section>') if (ROOT / "media" / "brag.mp4").exists() else ""
     about = (f'<main class="home"><section class="intro"><h1 class="eyebrow">{html.escape(am.get("title", "About"))}</h1>'
-             f'<div class="lede">{lede}</div></section>{secs}</main>')
+             f'<div class="lede">{lede}</div></section>{tour}{secs}</main>')
     (docs / "about").mkdir(exist_ok=True)
     (docs / "about" / "index.html").write_text(layout(f"About | {SITE_NAME}", about, 1, "about"), encoding="utf-8")
     write_redirect(docs / "about.html", "about/")
