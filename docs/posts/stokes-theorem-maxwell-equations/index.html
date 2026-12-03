@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-gc="yhou30"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stokes&#x27; Theorem and Maxwell&#x27;s Equations: Faraday&#x27;s Law and Ampère&#x27;s Law | Jack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../style.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head><body>
+<div id="progress"></div>
+<header class="top"><a class="logo" translate="no" href="../../" aria-label="Jack, home">jack<span>.</span></a>
+<nav><a href="../../">Articles</a><a href="../../aphorisms/">Aphorisms</a><a href="../../photography/">Photography</a><a href="../../about/">About</a><a href="../../contact/">Contact</a>
+<button id="lang" aria-label="Translate this page to Mandarin" translate="no">中文</button>
+<button id="theme" translate="no" aria-label="Switch light or dark theme">Dark</button></nav></header>
+<div id="google_translate_element" hidden></div>
+<div class="post-wrap has-toc">
+<article class="post">
+<div class="tag">Mathematics · Physics</div>
+<h1>Stokes&#x27; Theorem and Maxwell&#x27;s Equations: Faraday&#x27;s Law and Ampère&#x27;s Law</h1>
+<div class="meta">2 Dec 2026 · 6 min read<span class="views" data-views="PAGE" hidden> · <b></b> views</span></div>
+<details class="toc toc-inline"><summary>On this page</summary><div class="grp"><a class="l2" href="#1-stokes-theorem">1. Stokes' Theorem</a><div class="subs"></div></div><div class="grp"><a class="l2" href="#2-the-fields-and-what-the-symbols-mean">2. The fields and what the symbols mean</a><div class="subs"></div></div><div class="grp"><a class="l2" href="#3-faraday-s-law-from-stokes-theorem">3. Faraday's law from Stokes' Theorem</a><div class="subs"></div></div><div class="grp"><a class="l2" href="#4-the-minus-sign-lenz-s-law">4. The minus sign: Lenz's law</a><div class="subs"></div></div><div class="grp"><a class="l2" href="#5-a-worked-example">5. A worked example</a><div class="subs"></div></div><div class="grp"><a class="l2" href="#6-the-other-curl-equation-amp-re-maxwell">6. The other curl equation: Ampère-Maxwell</a><div class="subs"></div></div><div class="grp"><a class="l2" href="#7-summary">7. Summary</a><div class="subs"></div></div><div class="grp"><a class="l2" href="#8-extension">8. Extension</a><div class="subs"></div></div></details>
+<div class="body"><p>Two of Maxwell's equations connect the electric field <span class="imath" translate="no">\vec E</span> and the magnetic field <span class="imath" translate="no">\vec B</span>. They are written with the curl, which describes how a field circulates at a point:</p>
+<div class="math" translate="no">\nabla \times \vec E = -\frac{\partial \vec B}{\partial t}</div>
+<div class="math" translate="no">\nabla \times \vec B = \mu_0 \vec J + \mu_0 \varepsilon_0 \frac{\partial \vec E}{\partial t}</div>
+<p>Stokes' Theorem from Calculus III turns each of these into a statement about a closed loop. The first becomes Faraday's law of induction. The second becomes the Ampère-Maxwell law.</p>
+<h2 id="1-stokes-theorem">1. Stokes' Theorem</h2>
+<p>Let <span class="imath" translate="no">S</span> be a surface with a boundary curve <span class="imath" translate="no">\partial S</span>. Orient the boundary with the right-hand rule: if the thumb points along the normal of the surface, the fingers curl in the direction of the boundary. For a vector field <span class="imath" translate="no">\vec F</span> with continuous partial derivatives:</p>
+<div class="math" translate="no">\oint_{\partial S} \vec F \cdot d\vec s = \iint_{S} (\nabla \times \vec F) \cdot d\vec S</div>
+<p>The curl measures how much the field circulates around a single point. The theorem says that if we add up all of this small-scale circulation across the surface, we get the total circulation around the edge.</p>
+<h2 id="2-the-fields-and-what-the-symbols-mean">2. The fields and what the symbols mean</h2>
+<ul><li><span class="imath" translate="no">\vec E</span> is the electric field.</li><li><span class="imath" translate="no">\vec B</span> is the magnetic field. It may change with time.</li><li><span class="imath" translate="no">\vec J</span> is the current density, the electric current flowing per unit area.</li><li><span class="imath" translate="no">\mu_0</span> and <span class="imath" translate="no">\varepsilon_0</span> are constants of nature, the permeability and permittivity of free space.</li></ul>
+<p>Both equations above link a curl in space to a rate of change in time. This is why Stokes' Theorem is the right tool: it converts a statement about circulation at a point into a statement about a whole loop.</p>
+<h2 id="3-faraday-s-law-from-stokes-theorem">3. Faraday's law from Stokes' Theorem</h2>
+<p>Start with the first Maxwell equation:</p>
+<div class="math" translate="no">\nabla \times \vec E = -\frac{\partial \vec B}{\partial t}</div>
+<p>It says that a changing magnetic field creates an electric field that circulates around it. Now integrate both sides over a surface <span class="imath" translate="no">S</span>:</p>
+<div class="math" translate="no">\iint_{S} (\nabla \times \vec E) \cdot d\vec S = -\iint_{S} \frac{\partial \vec B}{\partial t} \cdot d\vec S</div>
+<p>By Stokes' Theorem, the left side equals the circulation of <span class="imath" translate="no">\vec E</span> around the boundary. On the right side, suppose the surface does not move or change in time. Then the time derivative can be taken outside the integral:</p>
+<div class="math" translate="no">\oint_{\partial S} \vec E \cdot d\vec s = -\frac{d}{dt} \iint_{S} \vec B \cdot d\vec S</div>
+<p>The two sides have names. The left side is the electromotive force, or EMF, around the loop, written <span class="imath" translate="no">\mathcal{E}</span>. The surface integral on the right is the magnetic flux <span class="imath" translate="no">\Phi_B</span> through the surface. So:</p>
+<div class="math key" translate="no">\mathcal{E} = -\frac{d\Phi_B}{dt}</div>
+<p>This is Faraday's law. The voltage induced around a closed loop equals the negative rate of change of the magnetic flux through it.</p>
+<h2 id="4-the-minus-sign-lenz-s-law">4. The minus sign: Lenz's law</h2>
+<p>The negative sign is Lenz's law. The induced effect opposes the change in flux that produces it.</p>
+<p>If the flux through a loop increases, the induced electric field drives a current in the direction whose own magnetic field points against the increase. If the flux decreases, the current flows so that its field helps to keep the flux up. Without the minus sign, an increase in flux would produce an effect that increases the flux even more, and energy would not be conserved.</p>
+<h2 id="5-a-worked-example">5. A worked example</h2>
+<p>Take a circular loop of radius <span class="imath" translate="no">R</span> in the <span class="imath" translate="no">xy</span>-plane. A uniform magnetic field points along <span class="imath" translate="no">z</span> and increases at a constant rate:</p>
+<div class="math" translate="no">\frac{dB}{dt} = k</div>
+<p>Let the surface be the flat disk inside the loop, with its normal along <span class="imath" translate="no">+z</span>. By the right-hand rule, the boundary is traced counterclockwise when viewed from above. The flux is:</p>
+<div class="math" translate="no">\Phi_B = B\,\pi R^{2}</div>
+<p>so the EMF is:</p>
+<div class="math" translate="no">\mathcal{E} = -\frac{d\Phi_B}{dt} = -\pi R^{2} k</div>
+<p>Now assume the setup is symmetric around the <span class="imath" translate="no">z</span>-axis, so <span class="imath" translate="no">\vec E</span> points around circles and has the same size everywhere on the loop. Then the circulation is simply the size of <span class="imath" translate="no">E</span> times the circumference:</p>
+<div class="math" translate="no">E \cdot 2\pi R = -\pi R^{2} k</div>
+<div class="math" translate="no">E = -\frac{R k}{2}</div>
+<p>The negative sign means <span class="imath" translate="no">\vec E</span> points clockwise when viewed from above. A current driven clockwise creates a magnetic field pointing down, against the increasing upward field, which agrees with Lenz's law.</p>
+<p>For illustration only, take <span class="imath" translate="no">R = 0.10\ \text{m}</span> and <span class="imath" translate="no">k = 2\ \text{T/s}</span>. Then:</p>
+<div class="math" translate="no">\mathcal{E} = -\pi (0.10)^{2} (2) \approx -0.063\ \text{V}</div>
+<h2 id="6-the-other-curl-equation-amp-re-maxwell">6. The other curl equation: Ampère-Maxwell</h2>
+<p>The second equation is:</p>
+<div class="math" translate="no">\nabla \times \vec B = \mu_0 \vec J + \mu_0 \varepsilon_0 \frac{\partial \vec E}{\partial t}</div>
+<p>Integrate it over a surface <span class="imath" translate="no">S</span> and apply Stokes' Theorem to the left side. For a fixed surface, the time derivative moves outside the integral:</p>
+<div class="math" translate="no">\oint_{\partial S} \vec B \cdot d\vec s = \mu_0 \iint_{S} \vec J \cdot d\vec S + \mu_0 \varepsilon_0 \frac{d}{dt} \iint_{S} \vec E \cdot d\vec S</div>
+<p>The first term on the right is the total current through the surface, <span class="imath" translate="no">I_{\text{enc}}</span>. The second contains the electric flux <span class="imath" translate="no">\Phi_E</span>. So:</p>
+<div class="math key" translate="no">\oint_{\partial S} \vec B \cdot d\vec s = \mu_0 I_{\text{enc}} + \mu_0 \varepsilon_0 \frac{d\Phi_E}{dt}</div>
+<p>This is the Ampère-Maxwell law. A magnetic field circulates around a loop if current flows through it, and also if the electric flux through it is changing.</p>
+<p>The second term is Maxwell's addition. Ampère's original law had only the current term. It fails for a charging capacitor: current flows in the wire, but no charge crosses the gap between the plates. A surface that passes through the wire catches the current, while a surface that passes through the gap catches none, and both have the same boundary. The changing electric field in the gap fixes this, because its flux term makes the two answers agree.</p>
+<h2 id="7-summary">7. Summary</h2>
+<p>The two laws mirror each other:</p>
+<p><strong>(1) Faraday's law:</strong> a changing magnetic field creates a circulating electric field. <span class="imath" translate="no">\mathcal{E} = -\dfrac{d\Phi_B}{dt}</span>.</p>
+<p><strong>(2) Ampère-Maxwell law:</strong> a current, or a changing electric field, creates a circulating magnetic field. <span class="imath" translate="no">\oint \vec B \cdot d\vec s = \mu_0 I_{\text{enc}} + \mu_0 \varepsilon_0 \dfrac{d\Phi_E}{dt}</span>.</p>
+<p><strong>(3) Stokes' Theorem</strong> is the bridge. It converts each local statement about a curl into a statement about a whole loop, which is the form we can measure with a wire.</p>
+<p>The negative sign in Faraday's law is Lenz's law: the induced effect opposes the change that produced it. The Ampère-Maxwell law has a positive sign.</p>
+<h2 id="8-extension">8. Extension</h2>
+<p>In empty space there is no current, so <span class="imath" translate="no">\vec J = 0</span>. Each changing field then produces the other: a changing <span class="imath" translate="no">\vec B</span> creates <span class="imath" translate="no">\vec E</span>, and a changing <span class="imath" translate="no">\vec E</span> creates <span class="imath" translate="no">\vec B</span>. Combining the two curl equations leads to waves, and the speed of these waves turns out to be <span class="imath" translate="no">1/\sqrt{\mu_0 \varepsilon_0}</span>, which matches the measured speed of light. This is the result that showed light is an electromagnetic wave.</p>
+<p>The other two Maxwell equations, Gauss's laws for <span class="imath" translate="no">\vec E</span> and <span class="imath" translate="no">\vec B</span>, involve the divergence, not the curl, and they use the Divergence Theorem instead of Stokes' Theorem.</p></div>
+<section class="subscribe"><h2 class="mono">Subscribe</h2><p class="sub-line">Get an email when a new article is published.</p><form action="https://buttondown.com/api/emails/embed-subscribe/Jackkk0709" method="post" target="_blank"><input type="email" name="email" placeholder="Your email address" aria-label="Your email address" required autocomplete="email" translate="no"><button type="submit">Subscribe</button></form><p class="sub-note mono">You will get a confirmation email first. If it does not arrive, check your junk folder. Unsubscribe at any time. Addresses are stored by Buttondown and used only for this site.</p></section><section class="rel"><h2 class="mono">Keep reading</h2><a class="rel-item" href="../ellipse-area-greens-theorem/"><span class="mono">Mathematics</span><b>The Area of an Ellipse from Green&#x27;s Theorem</b><span class="mono">3 min read · 2 Dec 2026</span></a><a class="rel-item" href="../basel-problem-step-iii/"><span class="mono">Mathematics</span><b>From Complex Numbers to π²/6: The Basel Problem in STEP III</b><span class="mono">7 min read · 30 Nov 2026</span></a></section>
+<p class="back"><a href="../../">&larr; All articles</a><a class="totop" href="#">&uarr; Back to top</a></p>
+</article><aside class="toc"><div class="toc-h">On this page</div><div class="grp"><a class="l2" href="#1-stokes-theorem">1. Stokes' Theorem</a><div class="subs"></div></div><div class="grp"><a class="l2" href="#2-the-fields-and-what-the-symbols-mean">2. The fields and what the symbols mean</a><div class="subs"></div></div><div class="grp"><a class="l2" href="#3-faraday-s-law-from-stokes-theorem">3. Faraday's law from Stokes' Theorem</a><div class="subs"></div></div><div class="grp"><a class="l2" href="#4-the-minus-sign-lenz-s-law">4. The minus sign: Lenz's law</a><div class="subs"></div></div><div class="grp"><a class="l2" href="#5-a-worked-example">5. A worked example</a><div class="subs"></div></div><div class="grp"><a class="l2" href="#6-the-other-curl-equation-amp-re-maxwell">6. The other curl equation: Ampère-Maxwell</a><div class="subs"></div></div><div class="grp"><a class="l2" href="#7-summary">7. Summary</a><div class="subs"></div></div><div class="grp"><a class="l2" href="#8-extension">8. Extension</a><div class="subs"></div></div></aside></div>
+<footer>&copy; Jack<span class="views" data-views="TOTAL" hidden> &middot; <b></b> views</span></footer>
+<script data-goatcounter="https://yhou30.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../../vendor/katex/katex.min.js"></script>
+<script src="../../site.js"></script>
+</body></html>
