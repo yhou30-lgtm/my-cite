@@ -1,5 +1,5 @@
 ---
-title: "An Oxford Mathematics Mock Interview: 8 Questions, 8 Mathematical Challenges"
+title: An Oxford Mathematics Mock Interview
 date: 2026-12-04
 tags: Mathematics
 summary: Eight Oxford-style problems on proof, geometry, functions, probability, combinatorics, sequences and optimisation, each with a full solution and the idea behind it.
