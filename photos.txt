@@ -1,2 +1,3 @@
 # One line per photo: file name | caption (leave the caption empty for none)
 IMG_9944.CR2 | Yosemite National Park - Tunnel View
+IMG_9673.CR2 | Hiking at Mt Baldy
