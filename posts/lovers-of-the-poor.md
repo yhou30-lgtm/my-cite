@@ -1,5 +1,5 @@
 ---
-title: Analysis of "The Lovers of the Poor"
+title: Analysis of "The Lovers of the Poor"
 date: 2026-12-06
 tags: Literature
 summary: A section-by-section reading of Gwendolyn Brooks's satire of charity, from its context to its themes and techniques.
