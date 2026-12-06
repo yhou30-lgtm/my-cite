@@ -1,5 +1,5 @@
 ---
-title: Susan Wolf's "Moral Saints" (1982): An Overview
+title: Susan Wolf's "Moral Saints": An Overview
 date: 2026-12-01
 tags: Philosophy
 summary: Why a perfectly moral person would not be an ideal to aim for, and what that says about moral theories.
