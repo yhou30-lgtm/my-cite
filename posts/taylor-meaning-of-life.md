@@ -1,5 +1,5 @@
 ---
-title: Richard Taylor's "The Meaning of Life" (1970): An Overview
+title: Richard Taylor's "The Meaning of Life"
 date: 2026-12-06
 tags: Philosophy
 summary: Taylor argues that life is objectively meaningless in the way Sisyphus's labor is, and that this is not a loss, because meaning comes from our own wills.
