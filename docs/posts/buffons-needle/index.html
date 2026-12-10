@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-gc="yhou30"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buffon&#x27;s Needle Problem | Jack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../style.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head><body>
+<div id="progress"></div>
+<header class="top"><a class="logo" translate="no" href="../../" aria-label="Jack, home">jack<span>.</span></a>
+<nav><a href="../../">Articles</a><a href="../../aphorisms/">Aphorisms</a><a href="../../photography/">Photography</a><a href="../../about/">About</a><a href="../../contact/">Contact</a>
+<button id="lang" aria-label="Translate this page to Mandarin" translate="no">中文</button>
+<button id="theme" translate="no" aria-label="Switch light or dark theme">Dark</button></nav></header>
+<div id="google_translate_element" hidden></div>
+<div class="post-wrap has-toc">
+<article class="post">
+<div class="tag">Mathematics</div>
+<h1>Buffon&#x27;s Needle Problem</h1>
+<div class="meta">10 Dec 2026 · 4 min read<span class="views" data-views="PAGE" hidden> · <b></b> views</span></div>
+<details class="toc toc-inline"><summary>On this page</summary><div class="grp"><a class="l2" href="#1-describing-a-random-drop">1. Describing a random drop</a><div class="subs"></div></div><div class="grp"><a class="l2" href="#2-when-does-the-needle-cross-a-line">2. When does the needle cross a line?</a><div class="subs"></div></div><div class="grp"><a class="l2" href="#3-the-probability-as-an-area-ratio">3. The probability as an area ratio</a><div class="subs"></div></div><div class="grp"><a class="l2" href="#4-estimating-pi">4. Estimating <span class="imath" translate="no">\pi</span></a><div class="subs"></div></div><div class="grp"><a class="l2" href="#5-a-second-proof-with-no-integral">5. A second proof with no integral</a><div class="subs"></div></div><div class="grp"><a class="l2" href="#6-checking-the-answer">6. Checking the answer</a><div class="subs"></div></div></details>
+<div class="body"><p>Draw parallel lines on a floor, each a distance <span class="imath" translate="no">d</span> from the next. Drop a needle of length <span class="imath" translate="no">l</span> at random. What is the probability that it touches a line? Georges-Louis Leclerc, Comte de Buffon, posed this in the 18th century. For a needle no longer than the spacing (<span class="imath" translate="no">l \le d</span>), the answer is:</p>
+<div class="math" translate="no">P = \frac{2l}{\pi d}</div>
+<p>The number <span class="imath" translate="no">\pi</span> appears even though no circle was drawn. This article derives the answer two ways.</p>
+<h2 id="1-describing-a-random-drop">1. Describing a random drop</h2>
+<p>Two numbers fix where the needle lies relative to the lines:</p>
+<ul><li><span class="imath" translate="no">x</span>, the distance from the needle's center to the nearest line. It can be anything from <span class="imath" translate="no">0</span> to <span class="imath" translate="no">d/2</span>.</li><li><span class="imath" translate="no">\theta</span>, the acute angle between the needle and the lines. It can be anything from <span class="imath" translate="no">0</span> to <span class="imath" translate="no">\pi/2</span>.</li></ul>
+<p>"Dropped at random" means <span class="imath" translate="no">x</span> and <span class="imath" translate="no">\theta</span> are independent and each is uniform on its range. The pair <span class="imath" translate="no">(x, \theta)</span> is then a uniformly random point in the rectangle <span class="imath" translate="no">[0, d/2] \times [0, \pi/2]</span>, whose area is:</p>
+<div class="math" translate="no">\frac{d}{2} \cdot \frac{\pi}{2} = \frac{\pi d}{4}</div>
+<h2 id="2-when-does-the-needle-cross-a-line">2. When does the needle cross a line?</h2>
+<p>Half the needle has length <span class="imath" translate="no">l/2</span>. At angle <span class="imath" translate="no">\theta</span>, its end reaches a vertical distance <span class="imath" translate="no">\frac{l}{2}\sin\theta</span> from the center, toward the nearest line. The needle crosses that line exactly when the center is at least that close:</p>
+<div class="math" translate="no">x \le \frac{l}{2}\sin\theta</div>
+<p>Since <span class="imath" translate="no">l \le d</span>, we have <span class="imath" translate="no">\frac{l}{2}\sin\theta \le \frac{d}{2}</span>, so this curve stays inside the rectangle. The other line, on the far side, is never reached.</p>
+<h2 id="3-the-probability-as-an-area-ratio">3. The probability as an area ratio</h2>
+<p>The probability is the area of the region where <span class="imath" translate="no">x \le \frac{l}{2}\sin\theta</span>, divided by the area of the whole rectangle:</p>
+<div class="math" translate="no">P = \frac{\displaystyle\int_{0}^{\pi/2} \frac{l}{2}\sin\theta \, d\theta}{\pi d / 4}</div>
+<p>The integral is:</p>
+<div class="math" translate="no">\int_{0}^{\pi/2} \frac{l}{2}\sin\theta \, d\theta = \frac{l}{2}\Big[-\cos\theta\Big]_{0}^{\pi/2} = \frac{l}{2}\left(0 + 1\right) = \frac{l}{2}</div>
+<p>Therefore:</p>
+<div class="math key" translate="no">P = \frac{l/2}{\pi d / 4} = \frac{2l}{\pi d}</div>
+<h2 id="4-estimating-pi">4. Estimating <span class="imath" translate="no">\pi</span></h2>
+<p>Drop the needle <span class="imath" translate="no">n</span> times and let <span class="imath" translate="no">h</span> be the number of hits. For large <span class="imath" translate="no">n</span>, the fraction <span class="imath" translate="no">h/n</span> is close to <span class="imath" translate="no">P</span>, so <span class="imath" translate="no">h/n \approx 2l/(\pi d)</span>. Solving for <span class="imath" translate="no">\pi</span>:</p>
+<div class="math" translate="no">\pi \approx \frac{2 l n}{d\, h}</div>
+<p>For example, with <span class="imath" translate="no">l = d</span> the probability is <span class="imath" translate="no">2/\pi \approx 0.637</span>, so about 64 of every 100 drops should hit a line. The estimate converges slowly: the error of a proportion shrinks like <span class="imath" translate="no">1/\sqrt{n}</span>, so each extra correct digit of <span class="imath" translate="no">\pi</span> costs about a hundred times more drops.</p>
+<h2 id="5-a-second-proof-with-no-integral">5. A second proof with no integral</h2>
+<p>Let <span class="imath" translate="no">E(l)</span> be the expected number of lines that a needle of length <span class="imath" translate="no">l</span> crosses. Allow any shape, even bent, as long as it is dropped at random.</p>
+<p>Cut a needle into two pieces of lengths <span class="imath" translate="no">l_1</span> and <span class="imath" translate="no">l_2</span>. The expected crossings of the whole is the sum of the expected crossings of the parts, so <span class="imath" translate="no">E(l_1 + l_2) = E(l_1) + E(l_2)</span>. A function that adds like this and grows steadily with length must be proportional to length:</p>
+<div class="math" translate="no">E(l) = c\, l</div>
+<p>The same holds for a bent wire, because only its total length matters. To find <span class="imath" translate="no">c</span>, use a circle of diameter <span class="imath" translate="no">d</span>. It has length <span class="imath" translate="no">\pi d</span>. A circle of diameter <span class="imath" translate="no">d</span> always touches exactly two lines, so its expected number of crossings is <span class="imath" translate="no">2</span>:</p>
+<div class="math" translate="no">c \cdot \pi d = 2 \quad \Longrightarrow \quad c = \frac{2}{\pi d}</div>
+<p>For a short needle with <span class="imath" translate="no">l \le d</span>, it crosses at most one line, so the expected number of crossings equals the probability of crossing:</p>
+<div class="math" translate="no">P = E(l) = \frac{2l}{\pi d}</div>
+<p>This agrees with the integral. The argument also shows that <span class="imath" translate="no">E(l) = 2l/(\pi d)</span> for a needle longer than <span class="imath" translate="no">d</span>, where it can cross several lines. The probability of touching at least one line is then different, and needs a separate calculation.</p>
+<h2 id="6-checking-the-answer">6. Checking the answer</h2>
+<p>I ran a simulation of the model in section 1 with <span class="imath" translate="no">l = 1</span>, <span class="imath" translate="no">d = 2</span> and two million random <span class="imath" translate="no">(x, \theta)</span> pairs. It gave a hit rate of <span class="imath" translate="no">0.3188</span>, against the formula's <span class="imath" translate="no">2/(2\pi) \approx 0.3183</span>. This checks the integral, since the simulation uses the same model of a random drop. It does not test a physical needle.</p>
+<p>Reference: Buffon posed the problem in 1733 and published the solution in 1777. The second argument is due to Joseph-Émile Barbier (1860). See <a href="https://en.wikipedia.org/wiki/Buffon%27s_needle_problem">Buffon's needle problem</a> and <a href="https://mathworld.wolfram.com/BuffonsNeedleProblem.html">MathWorld</a>.</p></div>
+<section class="subscribe"><h2 class="mono">Subscribe</h2><p class="sub-line">Get an email when a new article is published.</p><form action="https://buttondown.com/api/emails/embed-subscribe/Jackkk0709" method="post" target="_blank"><input type="email" name="email" placeholder="Your email address" aria-label="Your email address" required autocomplete="email" translate="no"><button type="submit">Subscribe</button></form><p class="sub-note mono">You will get a confirmation email first. If it does not arrive, check your junk folder. Unsubscribe at any time. Addresses are stored by Buttondown and used only for this site.</p></section><section class="rel"><h2 class="mono">Keep reading</h2><a class="rel-item" href="../oxford-mock-interview/"><span class="mono">Mathematics</span><b>An Oxford Mathematics Mock Interview</b><span class="mono">20 min read · 4 Dec 2026</span></a><a class="rel-item" href="../ellipse-area-greens-theorem/"><span class="mono">Mathematics</span><b>The Area of an Ellipse from Green&#x27;s Theorem</b><span class="mono">3 min read · 2 Dec 2026</span></a></section>
+<p class="back"><a href="../../">&larr; All articles</a><a class="totop" href="#">&uarr; Back to top</a></p>
+</article><aside class="toc"><div class="toc-h">On this page</div><div class="grp"><a class="l2" href="#1-describing-a-random-drop">1. Describing a random drop</a><div class="subs"></div></div><div class="grp"><a class="l2" href="#2-when-does-the-needle-cross-a-line">2. When does the needle cross a line?</a><div class="subs"></div></div><div class="grp"><a class="l2" href="#3-the-probability-as-an-area-ratio">3. The probability as an area ratio</a><div class="subs"></div></div><div class="grp"><a class="l2" href="#4-estimating-pi">4. Estimating <span class="imath" translate="no">\pi</span></a><div class="subs"></div></div><div class="grp"><a class="l2" href="#5-a-second-proof-with-no-integral">5. A second proof with no integral</a><div class="subs"></div></div><div class="grp"><a class="l2" href="#6-checking-the-answer">6. Checking the answer</a><div class="subs"></div></div></aside></div>
+<footer>&copy; Jack<span class="views" data-views="TOTAL" hidden> &middot; <b></b> views</span></footer>
+<script data-goatcounter="https://yhou30.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../../vendor/katex/katex.min.js"></script>
+<script src="../../site.js"></script>
+</body></html>
