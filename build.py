@@ -373,8 +373,8 @@ def main(private_preview=False):
         write_redirect(docs / "posts" / f"{pg['slug']}.html", pg["slug"] + "/")
 
     alltags = sorted({t for x in posts for t in x["tags"]})
-    chips = '<button class="chip on" data-tag="">All</button>' + "".join(
-        f'<button class="chip" data-tag="{html.escape(t)}">{html.escape(t)}</button>' for t in alltags)
+    chips = f'<button class="chip on" data-tag="">All ({len(posts)})</button>' + "".join(
+        f'<button class="chip" data-tag="{html.escape(t)}">{html.escape(t)} ({sum(t in x["tags"] for x in posts)})</button>' for t in alltags)
     items = ""
     for x in posts:
         text = html.escape((x["title"] + " " + x["summary"] + " " + " ".join(x["tags"])).lower())
