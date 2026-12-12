@@ -100,3 +100,14 @@ Poetry | All the world's a stage, / And all the men and women merely players | W
 Poetry | Cowards die many times before their deaths; / The valiant never taste of death but once. | William Shakespeare | Julius Caesar, Act 2, Scene 2
 Poetry | The course of true love never did run smooth | William Shakespeare | A Midsummer Night's Dream, Act 1, Scene 1
 Poetry | Our doubts are traitors / And make us lose the good we oft might win / By fearing to attempt. | William Shakespeare | Measure for Measure, Act 1, Scene 4
+Philosophy | One must still have chaos in one, to give birth to a dancing star. | Friedrich Nietzsche | Thus Spake Zarathustra, Prologue 5, trans. Thomas Common
+Philosophy | What is great in man is that he is a bridge and not a goal. | Friedrich Nietzsche | Thus Spake Zarathustra, Prologue 4, trans. Thomas Common
+Philosophy | Every man takes the limits of his own field of vision for the limits of the world. | Arthur Schopenhauer | Studies in Pessimism, Further Psychological Observations, trans. T. Bailey Saunders
+Philosophy | Need and boredom are the two poles of human life. | Arthur Schopenhauer | Studies in Pessimism, On the Sufferings of the World, trans. T. Bailey Saunders
+Business | The difficulty lies, not in the new ideas, but in escaping from the old ones. | John Maynard Keynes | The General Theory of Employment, Interest and Money, Preface, 1936
+Poetry | One must be for ever drunken: that is the sole question of importance. | Charles Baudelaire | Intoxication, in The Poems and Prose Poems of Charles Baudelaire, ed. James Huneker
+Poetry | I live my life in circles that grow wide / And endlessly unroll. | Rainer Maria Rilke | The Book of Hours, in Poems, trans. Jessie Lemont, 1918
+Poetry | Love is the astrolabe of God's mysteries. | Rumi | The Persian Mystics: Jalalu'd-din Rumi, F. Hadland Davis, 1907, trans. R. A. Nicholson
+Poetry | Whoso recognises and confesses his own defects / Is hastening in the way that leads to Perfection! | Rumi | The Persian Mystics: Jalalu'd-din Rumi, F. Hadland Davis, 1907, trans. R. A. Nicholson
+Poetry | Death is the mother of beauty. | Wallace Stevens | Sunday Morning, in Harmonium, 1923
+Poetry | Let be be finale of seem. | Wallace Stevens | The Emperor of Ice-Cream, in Harmonium, 1923

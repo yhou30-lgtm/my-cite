@@ -401,7 +401,7 @@ def main(private_preview=False):
         return re.sub(r'"([^"]*)"', "“\\1”", t)
 
     qfile = ROOT / "aphorisms.txt"
-    qcards, qcats, qwho = "", [], {}
+    qcards, qcats, qwho, qcatn = "", [], {}, {}
     if qfile.exists():
         for line in qfile.read_text(encoding="utf-8").splitlines():
             if not line.strip() or line.lstrip().startswith("#"):
@@ -415,6 +415,7 @@ def main(private_preview=False):
             qwho[key] = qwho.get(key, 0) + 1
             if cat not in qcats:
                 qcats.append(cat)
+            qcatn[cat] = qcatn.get(cat, 0) + 1
             low = html.escape((text + " " + who + " " + src + " " + cat).lower())
             shown = "<br>".join(html.escape(curly(seg), quote=False) for seg in text.split(" / "))
             if not shown.lstrip().startswith("“"):
@@ -424,8 +425,8 @@ def main(private_preview=False):
                        f'<div class="tag mono">{html.escape(cat)}</div>'
                        f'<blockquote><p>{shown}</p></blockquote>'
                        f'<figcaption><span class="who">{html.escape(who)}</span>{srcline}</figcaption></figure>')
-    qchips = '<button class="chip on" data-tag="">All</button>' + "".join(
-        f'<button class="chip" data-tag="{html.escape(c)}">{html.escape(c)}</button>' for c in qcats)
+    qchips = f'<button class="chip on" data-tag="">All ({sum(qcatn.values())})</button>' + "".join(
+        f'<button class="chip" data-tag="{html.escape(c)}">{html.escape(c)} ({qcatn[c]})</button>' for c in qcats)
     qopts = '<option value="">All authors</option>' + "".join(
         f'<option value="{html.escape(k)}">{html.escape(k)} ({n})</option>' for k, n in sorted(qwho.items()))
     if not qcards:
