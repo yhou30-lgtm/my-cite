@@ -433,7 +433,7 @@ def main(private_preview=False):
         qcards = '<p class="empty">No aphorisms yet.</p>'
     aph = f"""<main class="home">
 <section class="intro"><p class="eyebrow">Collection</p>
-<h1 class="hero">Aphorisms</h1><p class="sub">Lines worth keeping, from philosophers, investors and poets.</p></section>
+<h1 class="hero">Aphorisms</h1><p class="sub">Lines worth keeping, from philosophers, economists, scientists, writers and poets.</p></section>
 <section class="listing"><div class="tools"><input id="q" type="search" placeholder="Search aphorisms" aria-label="Search aphorisms">
 <select id="author" aria-label="Filter by author">{qopts}</select>
 <button class="chip" id="rand" type="button">Random one</button><span class="count mono" id="count"></span></div>

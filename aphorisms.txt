@@ -111,3 +111,192 @@ Poetry | Love is the astrolabe of God's mysteries. | Rumi | The Persian Mystics:
 Poetry | Whoso recognises and confesses his own defects / Is hastening in the way that leads to Perfection! | Rumi | The Persian Mystics: Jalalu'd-din Rumi, F. Hadland Davis, 1907, trans. R. A. Nicholson
 Poetry | Death is the mother of beauty. | Wallace Stevens | Sunday Morning, in Harmonium, 1923
 Poetry | Let be be finale of seem. | Wallace Stevens | The Emperor of Ice-Cream, in Harmonium, 1923
+Literature | Reading maketh a full man; conference a ready man; and writing an exact man. | Francis Bacon | Of Studies, Essays or Counsels, Civil and Moral, 1625
+Literature | Revenge is a kind of wild justice | Francis Bacon | Of Revenge, Essays or Counsels, Civil and Moral, 1625
+Literature | Money is like muck, not good except it be spread. | Francis Bacon | Of Seditions and Troubles, Essays or Counsels, Civil and Moral, 1625
+Literature | He that hath wife and children hath given hostages to fortune | Francis Bacon | Of Marriage and Single Life, Essays or Counsels, Civil and Moral, 1625
+Literature | Houses are built to live in, and not to look on | Francis Bacon | Of Building, Essays or Counsels, Civil and Moral, 1625
+Literature | Men fear death, as children fear to go in the dark | Francis Bacon | Of Death, Essays or Counsels, Civil and Moral, 1625
+Literature | Suspicions amongst thoughts, are like bats amongst birds, they ever fly by twilight. | Francis Bacon | Of Suspicion, Essays or Counsels, Civil and Moral, 1625
+Literature | A wise man will make more opportunities, than he finds. | Francis Bacon | Of Ceremonies and Respects, Essays or Counsels, Civil and Moral, 1625
+Literature | Whosoever is out of patience, is out of possession of his soul. | Francis Bacon | Of Anger, Essays or Counsels, Civil and Moral, 1625
+Literature | It is a strange desire, to seek power and to lose liberty | Francis Bacon | Of Great Place, Essays or Counsels, Civil and Moral, 1625
+Literature | Prosperity is not without many fears and distastes; and adversity is not without comforts and hopes. | Francis Bacon | Of Adversity, Essays or Counsels, Civil and Moral, 1625
+Literature | Studies serve for delight, for ornament, and for ability. | Francis Bacon | Of Studies, Essays or Counsels, Civil and Moral, 1625
+Literature | Truth may perhaps come to the price of a pearl, that showeth best by day | Francis Bacon | Of Truth, Essays or Counsels, Civil and Moral, 1625
+Economics | It is not from the benevolence of the butcher, the brewer, or the baker that we expect our dinner, but from their regard to their own interest. | Adam Smith | The Wealth of Nations, Book I, ch. 2
+Economics | People of the same trade seldom meet together, even for merriment and diversion, but the conversation ends in a conspiracy against the public | Adam Smith | The Wealth of Nations, Book I, ch. 10
+Economics | Consumption is the sole end and purpose of all production | Adam Smith | The Wealth of Nations, Book IV, ch. 8
+Economics | Wealth, as Mr Hobbes says, is power. | Adam Smith | The Wealth of Nations, Book I, ch. 5
+Economics | Labour was the first price, the original purchase money that was paid for all things. | Adam Smith | The Wealth of Nations, Book I, ch. 5
+Economics | No society can surely be flourishing and happy, of which the far greater part of the members are poor and miserable. | Adam Smith | The Wealth of Nations, Book I, ch. 8
+Economics | Every individual is continually exerting himself to find out the most advantageous employment for whatever capital he can command. | Adam Smith | The Wealth of Nations, Book IV, ch. 2
+Politics | All silencing of discussion is an assumption of infallibility. | John Stuart Mill | On Liberty, ch. 2
+Politics | Originality is the one thing which unoriginal minds cannot feel the use of. | John Stuart Mill | On Liberty, ch. 3
+Politics | The only freedom which deserves the name, is that of pursuing our own good in our own way | John Stuart Mill | On Liberty, ch. 1
+Politics | Over himself, over his own body and mind, the individual is sovereign. | John Stuart Mill | On Liberty, ch. 1
+Politics | A State which dwarfs its men, in order that they may be more docile instruments in its hands even for beneficial purposes, will find that with small men no great thing can really be accomplished | John Stuart Mill | On Liberty, ch. 5
+Politics | Eccentricity has always abounded when and where strength of character has abounded | John Stuart Mill | On Liberty, ch. 3
+Philosophy | He who fights with monsters should be careful lest he thereby become a monster. | Friedrich Nietzsche | Beyond Good and Evil, trans. Helen Zimmern, aphorism 146
+Philosophy | Nothing is at last sacred but the integrity of your own mind. | Ralph Waldo Emerson | Self-Reliance, Essays, First Series, 1841
+Philosophy | Imitation is suicide | Ralph Waldo Emerson | Self-Reliance, Essays, First Series, 1841
+Philosophy | The only reward of virtue is virtue; the only way to have a friend is to be one. | Ralph Waldo Emerson | Friendship, Essays, First Series, 1841
+Philosophy | The cost of a thing is the amount of what I will call life which is required to be exchanged for it, immediately or in the long run. | Henry David Thoreau | Walden, 1854, Economy
+Philosophy | Most of the luxuries, and many of the so called comforts of life, are not only not indispensable, but positive hindrances to the elevation of mankind. | Henry David Thoreau | Walden, 1854, Economy
+Philosophy | Man is but a reed, the most feeble thing in nature; but he is a thinking reed. | Blaise Pascal | Pensées
+Philosophy | All the unhappiness of men arises from one single fact, that they cannot stay quietly in their own chamber. | Blaise Pascal | Pensées
+Philosophy | The heart has its reasons, which reason does not know. | Blaise Pascal | Pensées
+Philosophy | Our nature consists in motion; complete rest is death. | Blaise Pascal | Pensées
+Philosophy | The last thing one settles in writing a book is what one should put in first. | Blaise Pascal | Pensées
+Philosophy | Man is obviously made to think. It is his whole dignity and his whole merit | Blaise Pascal | Pensées
+Philosophy | Philosophy is to be studied, not for the sake of any definite answers to its questions, since no definite answers can, as a rule, be known to be true, but rather for the sake of the questions themselves | Bertrand Russell | The Problems of Philosophy, 1912, ch. 15
+Philosophy | The man who has no tincture of philosophy goes through life imprisoned in the prejudices derived from common sense | Bertrand Russell | The Problems of Philosophy, 1912, ch. 15
+Philosophy | Learning without thought is labour lost; thought without learning is perilous. | Confucius | Analects 2.15, trans. James Legge
+Philosophy | To go beyond is as wrong as to fall short. | Confucius | Analects 11.15, trans. James Legge
+Philosophy | Is it not pleasant to learn with a constant perseverance and application? | Confucius | Analects 1.1, trans. James Legge
+Philosophy | The superior man is modest in his speech, but exceeds in his actions. | Confucius | Analects 14.29, trans. James Legge
+Philosophy | He who knows other men is discerning; he who knows himself is intelligent. | Laozi | Tao Te Ching, ch. 33, trans. James Legge
+Philosophy | Let your plans be dark and impenetrable as night, and when you move, fall like a thunderbolt. | Sun Tzu | The Art of War, ch. 7, trans. Lionel Giles
+Philosophy | All things excellent are as difficult as they are rare. | Baruch Spinoza | Ethics, Part 5, trans. R. H. M. Elwes
+Philosophy | Blessedness is not the reward of virtue, but virtue itself | Baruch Spinoza | Ethics, Part 5, trans. R. H. M. Elwes
+Philosophy | Custom, then, is the great guide of human life. | David Hume | An Enquiry Concerning Human Understanding, section 5
+Philosophy | Good sense is, of all things among men, the most equally distributed | René Descartes | Discourse on the Method, trans. John Veitch
+Politics | Where there is no common Power, there is no Law | Thomas Hobbes | Leviathan, ch. 13
+Politics | Society in every state is a blessing, but government even in its best state is but a necessary evil | Thomas Paine | Common Sense, 1776
+Politics | The cause of America is in a great measure the cause of all mankind. | Thomas Paine | Common Sense, 1776
+Politics | A long habit of not thinking a thing wrong, gives it a superficial appearance of being right | Thomas Paine | Common Sense, 1776
+Politics | Men judge generally more by the eye than by the hand | Niccolò Machiavelli | The Prince, ch. 18, trans. W. K. Marriott
+Politics | If men were angels, no government would be necessary. | James Madison | The Federalist Papers, No. 51
+Economics | Lenin is said to have declared that the best way to destroy the Capitalist System was to debauch the currency. | John Maynard Keynes | The Economic Consequences of the Peace, 1919, ch. 6
+Economics | Population, when unchecked, increases in a geometrical ratio. Subsistence increases only in an arithmetical ratio. | Thomas Malthus | An Essay on the Principle of Population, 1798
+Economics | Conspicuous consumption of valuable goods is a means of reputability to the gentleman of leisure. | Thorstein Veblen | The Theory of the Leisure Class, 1899, ch. 4
+Economics | In order to gain and to hold the esteem of men it is not sufficient merely to possess wealth or power. The wealth or power must be put in evidence | Thorstein Veblen | The Theory of the Leisure Class, 1899, ch. 2
+Poetry | Where the mind is without fear and the head is held high | Rabindranath Tagore | Gitanjali, 1912, 35
+Poetry | Thou hast made me endless, such is thy pleasure. | Rabindranath Tagore | Gitanjali, 1912, 1
+Poetry | I have had my invitation to this world's festival, and thus my life has been blessed. | Rabindranath Tagore | Gitanjali, 1912, 16
+Poetry | The Moving Finger writes; and, having writ, / Moves on: nor all thy Piety nor Wit / Shall lure it back to cancel half a Line | Omar Khayyam | The Rubaiyat, trans. Edward FitzGerald, 71
+Poetry | Ah, make the most of what we yet may spend, / Before we too into the Dust descend | Omar Khayyam | The Rubaiyat, trans. Edward FitzGerald, 23
+Poetry | Unborn To-morrow, and dead Yesterday, / Why fret about them if To-day be sweet! | Omar Khayyam | The Rubaiyat, trans. Edward FitzGerald, 37
+Poetry | I am the poet of the Body and I am the poet of the Soul | Walt Whitman | Song of Myself, in Leaves of Grass
+Poetry | Resist much, obey little | Walt Whitman | To the States, in Leaves of Grass
+Poetry | To make a prairie it takes a clover and one bee | Emily Dickinson | Poems by Emily Dickinson, Three Series, Complete
+Poetry | Success is counted sweetest / By those who ne'er succeed. | Emily Dickinson | Poems by Emily Dickinson, Three Series, Complete
+Poetry | The soul selects her own society | Emily Dickinson | Poems by Emily Dickinson, Three Series, Complete
+Poetry | Parting is all we know of heaven, / And all we need of hell. | Emily Dickinson | Poems by Emily Dickinson, Three Series, Complete
+Poetry | Not marble, nor the gilded monuments / Of princes, shall outlive this powerful rhyme | William Shakespeare | Sonnet 55
+Poetry | Love is not love / Which alters when it alteration finds | William Shakespeare | Sonnet 116
+Poetry | When to the sessions of sweet silent thought / I summon up remembrance of things past | William Shakespeare | Sonnet 30
+Poetry | Shall I compare thee to a summer's day? | William Shakespeare | Sonnet 18
+Poetry | They that have power to hurt, and will do none | William Shakespeare | Sonnet 94
+Poetry | Things without all remedy / Should be without regard: what's done, is done. | William Shakespeare | Macbeth, Act 3, Scene 2
+Poetry | April is the cruellest month, breeding / Lilacs out of the dead land | T. S. Eliot | The Waste Land, 1922
+Poetry | I will show you fear in a handful of dust. | T. S. Eliot | The Waste Land, 1922
+Poetry | In the room the women come and go / Talking of Michelangelo. | T. S. Eliot | The Love Song of J. Alfred Prufrock
+Poetry | Do I dare / Disturb the universe? | T. S. Eliot | The Love Song of J. Alfred Prufrock
+Poetry | Home is the place where, when you have to go there, / They have to take you in. | Robert Frost | The Death of the Hired Man, in North of Boston, 1914
+Poetry | Something there is that doesn't love a wall | Robert Frost | Mending Wall, in North of Boston, 1914
+Poetry | Beauty is momentary in the mind | Wallace Stevens | Peter Quince at the Clavier, in Harmonium, 1923
+Poetry | The only emperor is the emperor of ice-cream. | Wallace Stevens | The Emperor of Ice-Cream, in Harmonium, 1923
+Poetry | I may not reach the last, but on I glide / Strong pinioned toward my goal. | Rainer Maria Rilke | The Book of Hours, in Poems, trans. Jessie Lemont, 1918
+Business | Resolve to perform what you ought; perform without fail what you resolve. | Benjamin Franklin | Autobiography of Benjamin Franklin
+Business | Lose no time; be always employ'd in something useful | Benjamin Franklin | Autobiography of Benjamin Franklin
+Science | False facts are highly injurious to the progress of science | Charles Darwin | The Descent of Man, 1871
+Science | Ignorance more frequently begets confidence than does knowledge | Charles Darwin | The Descent of Man, 1871, Introduction
+Science | There is no fundamental difference between man and the higher mammals in their mental faculties. | Charles Darwin | The Descent of Man, 1871
+Science | There is no better, there is no more open door by which you can enter into the study of natural philosophy, than by considering the physical phenomena of a candle. | Michael Faraday | The Chemical History of a Candle, 1861, Lecture 1
+Science | Geometry is not true, it is advantageous. | Henri Poincaré | Science and Hypothesis, trans. George Bruce Halsted
+Literature | The only way to get rid of a temptation is to yield to it. | Oscar Wilde | The Picture of Dorian Gray, 1890
+Literature | There is only one thing in the world worse than being talked about, and that is not being talked about. | Oscar Wilde | The Picture of Dorian Gray, 1890
+Literature | The books that the world calls immoral are books that show the world its own shame. | Oscar Wilde | The Picture of Dorian Gray, 1890, Preface
+Literature | All art is quite useless. | Oscar Wilde | The Picture of Dorian Gray, 1890, Preface
+Literature | It is the spectator, and not life, that art really mirrors. | Oscar Wilde | The Picture of Dorian Gray, 1890, Preface
+Literature | To reveal art and conceal the artist is art's aim. | Oscar Wilde | The Picture of Dorian Gray, 1890, Preface
+Literature | There is no such thing as a moral or an immoral book. Books are well written, or badly written. That is all. | Oscar Wilde | The Picture of Dorian Gray, 1890, Preface
+Literature | Nowadays people know the price of everything and the value of nothing. | Oscar Wilde | The Picture of Dorian Gray, 1890
+Literature | Morality is simply the attitude we adopt towards people whom we personally dislike. | Oscar Wilde | An Ideal Husband, 1895
+Literature | To love oneself is the beginning of a lifelong romance | Oscar Wilde | An Ideal Husband, 1895
+Literature | It is a truth universally acknowledged, that a single man in possession of a good fortune must be in want of a wife. | Jane Austen | Pride and Prejudice, 1813, ch. 1
+Literature | Vanity and pride are different things, though the words are often used synonymously. | Jane Austen | Pride and Prejudice, 1813, ch. 5
+Literature | There is a stubbornness about me that never can bear to be frightened at the will of others. | Jane Austen | Pride and Prejudice, 1813, ch. 31
+Literature | Happiness in marriage is entirely a matter of chance. | Jane Austen | Pride and Prejudice, 1813, ch. 6
+Literature | I declare, after all, there is no enjoyment like reading! | Jane Austen | Pride and Prejudice, 1813, ch. 11
+Literature | Human life is everywhere a state in which much is to be endured and little to be enjoyed. | Samuel Johnson | The History of Rasselas, Prince of Abissinia, 1759
+Literature | Marriage has many pains, but celibacy has no pleasures. | Samuel Johnson | The History of Rasselas, Prince of Abissinia, 1759
+Literature | The truth is that no mind is much employed upon the present; recollection and anticipation fill up almost all our moments. | Samuel Johnson | The History of Rasselas, Prince of Abissinia, 1759
+Literature | Few things are impossible to diligence and skill. | Samuel Johnson | The History of Rasselas, Prince of Abissinia, 1759
+Literature | All right, then, I'll go to hell | Mark Twain | Adventures of Huckleberry Finn, 1884, ch. 31
+Literature | It was the best of times, it was the worst of times | Charles Dickens | A Tale of Two Cities, 1859, Book 1, ch. 1
+Literature | A wonderful fact to reflect upon, that every human creature is constituted to be that profound secret and mystery to every other. | Charles Dickens | A Tale of Two Cities, 1859, Book 1, ch. 3
+Literature | There is nothing more deceptive than an obvious fact | Arthur Conan Doyle | The Boscombe Valley Mystery, in The Adventures of Sherlock Holmes, 1892
+Literature | It is a capital mistake to theorise before one has data. | Arthur Conan Doyle | A Scandal in Bohemia, in The Adventures of Sherlock Holmes, 1892
+Literature | You see, but you do not observe. | Arthur Conan Doyle | A Scandal in Bohemia, in The Adventures of Sherlock Holmes, 1892
+Literature | The little things are infinitely the most important. | Arthur Conan Doyle | A Case of Identity, in The Adventures of Sherlock Holmes, 1892
+Politics | I seen my opportunities and I took 'em. | George Washington Plunkitt | Plunkitt of Tammany Hall, 1905, ch. 1
+Politics | There's an honest graft, and I'm an example of how it works. | George Washington Plunkitt | Plunkitt of Tammany Hall, 1905, ch. 1
+Literature | The great secret, Eliza, is not having bad manners or good manners or any other particular sort of manners, but having the same manner for all human souls | Bernard Shaw | Pygmalion, 1913, Act 5
+Business | Ideas are of themselves extraordinarily valuable, but an idea is just an idea. | Henry Ford | My Life and Work, 1922
+Business | Business on a money-making basis is most insecure. | Henry Ford | My Life and Work, 1922
+Business | The cure of poverty is not in personal economy but in better production. | Henry Ford | My Life and Work, 1922
+Business | Merely gathering knowledge may become the most useless work a man can do. | Henry Ford | My Life and Work, 1922
+Business | Failure is only the opportunity more intelligently to begin again. | Henry Ford | My Life and Work, 1922
+Business | The charitable system that does not aim to make itself unnecessary is not performing service. | Henry Ford | My Life and Work, 1922
+Business | Size is only a matter of the multiplication table, anyway. | Henry Ford | My Life and Work, 1922
+Business | Governments can promise something for nothing but they cannot deliver. | Henry Ford | My Life and Work, 1922
+Business | The place to start manufacturing is with the article. | Henry Ford | My Life and Work, 1922
+Business | Speculation is a parasite feeding upon values, creating none. | Andrew Carnegie | Autobiography of Andrew Carnegie, 1920
+Business | The best public measures are therefore seldom adopted from previous wisdom, but forc'd by the occasion. | Benjamin Franklin | Autobiography of Benjamin Franklin
+Business | The ways to enrich are many, and most of them foul. | Francis Bacon | Of Riches, Essays or Counsels, Civil and Moral, 1625
+Business | Of great riches there is no real use, except it be in the distribution | Francis Bacon | Of Riches, Essays or Counsels, Civil and Moral, 1625
+Science | Man selects only for his own good; Nature only for that of the being which she tends. | Charles Darwin | On the Origin of Species, 1859
+Science | There is grandeur in this view of life, with its several powers, having been originally breathed into a few forms or into one | Charles Darwin | On the Origin of Species, 1859, closing paragraph
+Science | Light will be thrown on the origin of man and his history. | Charles Darwin | On the Origin of Species, 1859, ch. 14
+Science | I have called this principle, by which each slight variation, if useful, is preserved, by the term of Natural Selection | Charles Darwin | On the Origin of Species, 1859, ch. 3
+Science | Let us compare science to a library that ought to grow continually. | Henri Poincaré | Science and Hypothesis, trans. George Bruce Halsted
+Science | How does it happen there are people who do not understand mathematics? | Henri Poincaré | The Foundations of Science, trans. George Bruce Halsted
+Science | Water is the same everywhere, whether produced from the ocean or from the flame of the candle. | Michael Faraday | The Chemical History of a Candle, 1861
+Science | Thus a belief is true when there is a corresponding fact, and is false when there is no corresponding fact. | Bertrand Russell | The Problems of Philosophy, 1912, ch. 12
+Science | The interesting doubt is as to whether the laws of motion will remain in operation until to-morrow. | Bertrand Russell | The Problems of Philosophy, 1912, ch. 6
+Literature | We promise according to our hopes; we perform according to our fears. | La Rochefoucauld | Maxims, no. 38, trans. J. W. Willis Bund and J. Hain Friswell, 1871
+Literature | Men would not live long in society were they not the dupes of each other. | La Rochefoucauld | Maxims, no. 87, trans. J. W. Willis Bund and J. Hain Friswell, 1871
+Literature | Nothing is given so profusely as advice. | La Rochefoucauld | Maxims, no. 110, trans. J. W. Willis Bund and J. Hain Friswell, 1871
+Literature | It is far easier to be wise for others than to be so for oneself. | La Rochefoucauld | Maxims, no. 132, trans. J. W. Willis Bund and J. Hain Friswell, 1871
+Literature | Fortune cures us of many faults that reason could not. | La Rochefoucauld | Maxims, no. 154, trans. J. W. Willis Bund and J. Hain Friswell, 1871
+Literature | We easily forget those faults which are known only to ourselves. | La Rochefoucauld | Maxims, no. 196, trans. J. W. Willis Bund and J. Hain Friswell, 1871
+Literature | Hypocrisy is the homage vice pays to virtue. | La Rochefoucauld | Maxims, no. 218, trans. J. W. Willis Bund and J. Hain Friswell, 1871
+Literature | We may forgive those who bore us, we cannot forgive those whom we bore. | La Rochefoucauld | Maxims, no. 304, trans. J. W. Willis Bund and J. Hain Friswell, 1871
+Literature | Those only are despicable who fear to be despised. | La Rochefoucauld | Maxims, no. 322, trans. J. W. Willis Bund and J. Hain Friswell, 1871
+Literature | No people are more often wrong than those who will not allow themselves to be wrong. | La Rochefoucauld | Maxims, no. 386, trans. J. W. Willis Bund and J. Hain Friswell, 1871
+Literature | The greatest effort of friendship is not to show our faults to a friend, but to show him his own. | La Rochefoucauld | Maxims, no. 410, trans. J. W. Willis Bund and J. Hain Friswell, 1871
+Literature | It is far easier to know men than to know man. | La Rochefoucauld | Maxims, no. 436, trans. J. W. Willis Bund and J. Hain Friswell, 1871
+Literature | We should gain more by letting the world see what we are than by trying to seem what we are not. | La Rochefoucauld | Maxims, no. 457, trans. J. W. Willis Bund and J. Hain Friswell, 1871
+Literature | A little wit with good sense bores less in the long run than much wit with ill nature. | La Rochefoucauld | Maxims, no. 502, trans. J. W. Willis Bund and J. Hain Friswell, 1871
+Philosophy | Every deep thinker is more afraid of being understood than of being misunderstood. | Friedrich Nietzsche | Beyond Good and Evil, trans. Helen Zimmern, aphorism 290
+Philosophy | Love to one only is a barbarity, for it is exercised at the expense of all others. | Friedrich Nietzsche | Beyond Good and Evil, trans. Helen Zimmern, aphorism 67
+Philosophy | Slave-morality is essentially the morality of utility. | Friedrich Nietzsche | Beyond Good and Evil, trans. Helen Zimmern, aphorism 260
+Philosophy | Even trees must be shaken by the wind, if they are to thrive. | Arthur Schopenhauer | The Wisdom of Life, trans. T. Bailey Saunders
+Philosophy | Beauty is an open letter of recommendation, predisposing the heart to favor the person who presents it. | Arthur Schopenhauer | The Wisdom of Life, trans. T. Bailey Saunders
+Philosophy | Himself is the source of the best and most a man can be or achieve. | Arthur Schopenhauer | The Wisdom of Life, trans. T. Bailey Saunders
+Philosophy | Every nation mocks at other nations, and all are right. | Arthur Schopenhauer | The Wisdom of Life, trans. T. Bailey Saunders
+Philosophy | Life is such a poor business that the strictest economy must be exercised in its good things. | Arthur Schopenhauer | The Wisdom of Life, trans. T. Bailey Saunders
+Philosophy | The truth is that fame means nothing but what a man is in comparison with others. | Arthur Schopenhauer | The Wisdom of Life, trans. T. Bailey Saunders
+Economics | Though there is no such thing as a general rise of values, there is such a thing as a general rise of prices. | John Stuart Mill | Principles of Political Economy, 1848
+Economics | The reader can not be too strongly urged to connect different parts of the economic system together. | John Stuart Mill | Principles of Political Economy, 1848
+Economics | The buyers must be supposed as studious to buy cheap as the sellers to sell dear. | John Stuart Mill | Principles of Political Economy, 1848
+Economics | Productive labor may equally be waste, if more of it is expended than really conduces to production. | John Stuart Mill | Principles of Political Economy, 1848
+Economics | Perhaps it is historically true that no order of society ever perishes save by its own hand. | John Maynard Keynes | The Economic Consequences of the Peace, 1919
+Economics | Bankers are used to this system, and believe it to be a necessary part of the permanent order of society. | John Maynard Keynes | The Economic Consequences of the Peace, 1919
+Economics | The existence of the great war debts is a menace to financial stability everywhere. | John Maynard Keynes | The Economic Consequences of the Peace, 1919
+Economics | The decrease of productivity cannot be easily estimated, and may be the subject of exaggeration. | John Maynard Keynes | The Economic Consequences of the Peace, 1919
+Politics | The history of all hitherto existing societies is the history of class struggles. | Karl Marx and Friedrich Engels | The Communist Manifesto, 1848
+Politics | The executive of the modern State is but a committee for managing the common affairs of the whole bourgeoisie. | Karl Marx and Friedrich Engels | The Communist Manifesto, 1848
+Politics | The bourgeoisie has stripped of its halo every occupation hitherto honoured and looked up to with reverent awe. | Karl Marx and Friedrich Engels | The Communist Manifesto, 1848
+Politics | Where is the party in opposition that has not been decried as Communistic by its opponents in power? | Karl Marx and Friedrich Engels | The Communist Manifesto, 1848
+Politics | The proletarians have nothing to lose but their chains. | Karl Marx and Friedrich Engels | The Communist Manifesto, 1848
+Science | Natural selection is daily and hourly scrutinising, throughout the world, every variation, even the slightest | Charles Darwin | On the Origin of Species, 1859, ch. 4
+Science | In the distant future I see open fields for far more important researches. | Charles Darwin | On the Origin of Species, 1859, ch. 14
+Science | The scientist does not study nature because it is useful; he studies it because he delights in it | Henri Poincaré | Science and Method, trans. George Bruce Halsted
+Science | Thus, from the war of nature, from famine and death, the most exalted object which we are capable of conceiving, namely, the production of the higher animals, directly follows. | Charles Darwin | On the Origin of Species, 1859, closing paragraph
+Economics | Economic justice is being constantly and quite often innocently violated. | Henry Ford | My Life and Work, 1922
+Economics | What is prudence in the conduct of every private family, can scarce be folly in that of a great kingdom. | Adam Smith | The Wealth of Nations, Book IV, ch. 2
+Economics | The tax which each individual is bound to pay, ought to be certain and not arbitrary. | Adam Smith | The Wealth of Nations, Book V, ch. 2
+Politics | Very few facts are able to tell their own story, without comments to bring out their meaning. | John Stuart Mill | On Liberty, ch. 2
